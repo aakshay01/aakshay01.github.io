@@ -1,439 +1,362 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-    <title>Akshay Kadam - Product Generalist Portfolio</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YJSZMHL8BF');
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshay Kadam</title>
+<meta name="claude:search" content="A personal portfolio website for a product and growth manager who works on prediction markets, fantasy sports and creator products. Visitors read his work history, key results, selected projects and how to contact him. It looks like a bold sports-trading poster in warm red and ink, with a Yes/No market card as the hero. Also known as a PM portfolio, resume site or personal homepage.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident personal site for hiring teams, sporty but tidy
+   IDEA a Yes/No prediction market ticket: the question is "hire Akshay?", his work is the resolution source
+   PICTURE a large market card with a career price line that steps from ESPN to Probo to Vision 11 to Yeno
+   COLOUR warm white ground, ink, signal red #e63946 as brand, market green for Yes
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT laptop: giant name across the top, intro left and market card right; phone: name, card, intro */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#111012);--ink:light-dark(#141414,#f3efe9);--mute:light-dark(#5c5853,#a8a29b);--red:#e63946;--red2:light-dark(#c92a37,#ff5a66);--yes:light-dark(#11894a,#34c47a);--card:light-dark(#ffffff,#1b1a1d);--line:light-dark(#e6dfd6,#2d2b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:background .2s,color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-brand">AK</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <div class="nav-dropdown">
-                <a href="#work" class="nav-dropdown-trigger">Work ▾</a>
-                <div class="nav-dropdown-menu">
-                    <a href="#work-social">Social Products</a>
-                    <a href="#work-probo">Probo Core</a>
-                    <a href="#work-vision11">Vision 11</a>
-                    <a href="#work-ai">AI Projects</a>
-                </div>
-            </div>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <div class="nav-mobile-toggle" onclick="toggleMobileNav()">☰</div>
-    </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <p class="hero-greeting">Hi, I'm</p>
-            <h1 class="hero-name">Akshay Kadam</h1>
-            <h2 class="hero-title">Product Generalist</h2>
-            <p class="hero-description">
-                Building and scaling products in fast-moving environments, including
-                <a href="prediction-markets.html" class="highlight-link">prediction markets</a>,
-                through strong product fundamentals and data-driven decisions.
-            </p>
-            <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                <a href="Akshay_Kadam_Resume.pdf" download class="btn btn-secondary">Download Resume</a>
-            </div>
-        </div>
-        <div class="hero-visual">
-            <a href="prediction-markets.html" class="poly-card-mini">
-                <div class="poly-header-mini">
-                    <span class="poly-icon-mini">🤖</span>
-                    <div>
-                        <span class="poly-cat-mini">Tech • AI</span>
-                        <span class="poly-q-mini">Will Google have the best AI model?</span>
-                    </div>
-                </div>
-                <div class="poly-body-mini">
-                    <div class="poly-prob-mini">60%</div>
-                    <div class="poly-bar-mini"><div class="poly-fill-mini"></div></div>
-                    <div class="poly-btns-mini">
-                        <span class="poly-yes-mini">Yes ₹6</span>
-                        <span class="poly-no-mini">No ₹4</span>
-                    </div>
-                </div>
-                <div class="poly-learn-mini">Learn how this works →</div>
-            </a>
-            <div class="analytics-widget">
-                <div class="widget-header">
-                    <span class="widget-dot"></span>
-                    <span class="widget-dot"></span>
-                    <span class="widget-dot"></span>
-                    <span class="widget-title">portfolio_stats.live</span>
-                </div>
-                <div class="widget-body">
-                    <div class="stat-row">
-                        <span class="stat-key">visitors</span>
-                        <span class="stat-val" id="ga-visitors">--</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-key">page_views</span>
-                        <span class="stat-val" id="ga-views">--</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-key">avg_time</span>
-                        <span class="stat-val" id="ga-time">--</span>
-                    </div>
-                    <div class="stat-row muted">
-                        <span class="stat-key">// last 30 days</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+<style>
+.cur{position:fixed;left:0;top:0;width:22px;height:22px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;display:none}
+.cur.on{width:54px;height:54px;background:color-mix(in srgb,var(--red) 18%,transparent)}
+@media (pointer:fine){.cur{display:block}}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;text-decoration:none;flex:none}
+.links{display:flex;gap:clamp(10px,2.4vw,28px);flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 2px;background:linear-gradient(var(--red),var(--red)) 0 85%/0 2px no-repeat;transition:background-size .25s}
+.links a:hover{background-size:100% 2px}
+@media(max-width:520px){.links a:nth-child(2),.links a:nth-child(4){display:none}}
+</style>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Home">AK</a>
+  <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#about">How I work</a><a href="#contact">Contact</a></div>
+</div></nav>
 
-    <section id="about" class="about-section">
-        <div class="section-header">
-            <h2>About Me</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="about-content">
-            <div class="about-text">
-             <p>
-    I'm a Product Generalist based in Pune, India, focused on solving ambiguous problems
-    and building scalable, user-centric products from 0 to 1 and beyond.
-</p>
+<style>
+.hero{padding-top:clamp(28px,4vw,56px)}
+.name{font-size:clamp(56px,12.5vw,184px);line-height:.88;letter-spacing:-.045em;white-space:nowrap}
+.name span{display:block}
+.name .l2{color:var(--red)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(24px,3.5vw,48px);align-items:end}
+.role{font:700 clamp(22px,2.4vw,30px)/1.2 "Space Grotesk",sans-serif;margin:0 0 14px}
+.lede{font-size:17px;max-width:58ch;color:var(--mute);margin:0 0 26px}
+.lede b{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--mute)}
+.meta i{font-style:normal;color:var(--yes)}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
+.mkh{display:flex;gap:14px;align-items:flex-start}
+.mki{width:48px;height:48px;border-radius:12px;background:var(--red);flex:none;display:grid;place-items:center}
+.mkq{font:700 clamp(18px,1.9vw,22px)/1.25 "Space Grotesk",sans-serif;margin:0}
+.mks{font-size:13px;color:var(--mute);margin-top:4px}
+.fig{position:relative;height:190px;margin:16px 0 8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.fig .tk{fill:var(--ink);font-weight:600}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{min-height:52px;border-radius:12px;border:0;font:700 17px "Space Grotesk",sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
+.yn button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.yes{background:color-mix(in srgb,var(--yes) 16%,var(--card));color:var(--yes)}
+.no{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--red2)}
+.mkf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.toast{min-height:22px;font-size:14px;font-weight:500;margin-top:10px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.mk{order:-1}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <h1 class="name" aria-label="Akshay Kadam"><span class="l1" data-s="AKSHAY">AKSHAY</span><span class="l2" data-s="KADAM">KADAM</span></h1>
+  <div class="hgrid">
+    <div>
+      <p class="role">Product and growth manager for prediction markets, fantasy and sports.</p>
+      <p class="lede">Five years building markets people actually trade. At <b>Probo</b> I helped take the platform through <b>1000× growth</b>; at <b>Yeno</b> I set up resolution rules, analytics, wash-trading detection and the creator program for a Solana Yes/No market. I care more about the problem than the title, and I get hands-on to solve it.</p>
+      <div class="ctas">
+        <a class="btn solid mag" href="mailto:kadam.akshay1010@gmail.com">Email me</a>
+        <a class="btn mag" href="https://www.linkedin.com/in/akshaysports" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn mag" href="Akshay_Kadam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <div class="meta"><span>Pune, India</span><span><i>●</i> Open to roles, any country</span><span>kadam.akshay1010@gmail.com</span></div>
+    </div>
+    <div class="mk" aria-label="A playful prediction market about hiring Akshay">
+      <div class="mkh">
+        <div class="mki"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div><p class="mkq">Will Akshay be your next product hire?</p><div class="mks">Resolution source: the work below</div></div>
+      </div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Career line stepping up from ESPN in 2019 to Probo in 2021, Vision 11 in 2025 and Yeno in 2026, then next"></svg></div>
+      <div class="yn"><button class="yes" id="by" type="button">Yes, let's talk</button><button class="no" id="bn" type="button">Not yet</button></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="mkf"><span>Line: years in sports and markets</span><span>Closes when you hire</span></div>
+    </div>
+  </div>
+</div></header>
 
-<p>
-    With a background in Sports Management and experience in high-growth environments,
-    I've worked on products across domains including prediction markets, consumer
-    platforms, and real-time systems—helping scale a platform 1000x while focusing on 
-    product strategy, system design, and execution in close partnership with engineering, 
-    data, and business teams.
-</p>
+<style>
+.nums{background:var(--red);color:#fff}
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:28px 24px}
+.n b{display:block;font:700 clamp(36px,4.6vw,58px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.n span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:#fff3f3}
+</style>
+<section class="band nums" aria-label="Results"><div class="wrap ng" id="nums"></div></section>
 
-<p>
-    I've led end-to-end product development, scaled platforms sustainably, and built
-    AI-assisted workflows while designing growth and engagement loops that improved
-    retention and reduced churn through data-driven decision-making.
-</p>
+<style>
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.sh p{margin:0;color:var(--mute);max-width:46ch}
+.job{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding-block:30px;border-top:2px solid var(--ink)}
+.job h3{font-size:clamp(26px,2.8vw,34px)}
+.jr{font-weight:600;margin-top:8px}
+.jd{color:var(--mute);font-size:14px;margin-top:4px}
+.jt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jt span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.job ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.job li::marker{color:var(--red)}
+.job li b{font-weight:600}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="sh"><h2>Where I've worked</h2><p>From brand deals at ESPN to running growth and market ops for two prediction platforms.</p></div>
+  <div id="jobs"></div>
+</div></section>
 
+<style>
+.alt{background:light-dark(#f3ede5,#18171a)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .25s,border-color .25s}
+a.pc:hover{transform:translateY(-4px);border-color:var(--red)}
+.pk{font-size:13px;font-weight:600;color:var(--red2)}
+.pc h3{font-size:22px}
+.pc p{margin:0;color:var(--mute);font-size:15px}
+.pa{margin-top:auto;font-size:14px;font-weight:600;padding-top:6px}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="projects"><div class="wrap">
+  <div class="sh"><h2>Selected projects</h2><p>The things I'd talk about first in an interview. Linked ones have a full case study.</p></div>
+  <div class="pg" id="proj"></div>
+</div></section>
 
-            </div>
-            <div class="about-stats">
-                <div class="stat">
-                    <span class="stat-number">1000x</span>
-                    <span class="stat-label">Platform Growth</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">1.7x</span>
-                    <span class="stat-label">Push CTR Increase</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">3%</span>
-                    <span class="stat-label">Churn Reduction</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.jn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.jn::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:var(--ink)}
+.st{position:relative;padding:44px 16px 0 0}
+.st::before{content:"";position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.st.hot::before{background:var(--red);border-color:var(--red)}
+.st b{display:block;font:700 19px/1.2 "Space Grotesk",sans-serif}
+.st span{display:block;font-size:13px;color:var(--red2);font-weight:600;margin:4px 0 6px}
+.st p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.jn{grid-template-columns:minmax(0,1fr)}.jn::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}.st{padding:0 0 26px 44px}.st::before{top:2px}}
+</style>
+<section class="band" id="journey"><div class="wrap">
+  <div class="sh"><h2>The long way into product</h2><p>I dropped out of engineering to pay my own way. Selling taught me users before any course did.</p></div>
+  <div class="jn" id="jn"></div>
+</div></section>
 
-    <section id="work" class="work-section">
-        <div class="section-header">
-            <h2>Featured Work</h2>
-            <div class="section-line"></div>
-        </div>
+<style>
+.dark{background:#141414;color:#f3efe9}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.dark h2{color:#fff}
+.pr{display:grid;gap:22px;margin-top:28px}
+.pr div{border-left:3px solid var(--red);padding-left:18px}
+.pr b{display:block;font:700 19px "Space Grotesk",sans-serif;color:#fff}
+.pr p{margin:4px 0 0;color:#bdb6ad}
+.side h3{font-size:20px;color:#fff;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips span{border:1px solid #3a3836;border-radius:999px;padding:6px 14px;font-size:14px}
+.side ul{margin:0 0 28px;padding-left:20px;color:#bdb6ad;display:grid;gap:8px}
+.side li::marker{color:var(--red)}
+.side li b{color:#fff;font-weight:600}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="about"><div class="wrap ab">
+  <div>
+    <h2>How I work</h2>
+    <div class="pr">
+      <div><b>Problem first, title never</b><p>I picked this up at Probo. If there is a problem I can solve, I get hands-on, whether that is SQL, a spec, a scraper or a call with a streamer.</p></div>
+      <div><b>Markets are products</b><p>Liquidity, resolution rules and settlement decide whether users trust you. I design those as carefully as any screen.</p></div>
+      <div><b>Measure, then talk</b><p>Event specs, funnels and cohorts before opinions. Then a weekly report leadership can read in five minutes.</p></div>
+      <div><b>Close to the user</b><p>I have been running sports side bets with friends since college, tracked in a sheet called "Office ki Bakwas". I still think like that user.</p></div>
+    </div>
+  </div>
+  <div class="side">
+    <h3>Toolkit</h3>
+    <div class="chips"><span>SQL</span><span>Python</span><span>Excel</span><span>Metabase</span><span>Mixpanel</span><span>CleverTap</span><span>Tableau</span><span>Meta Ads</span><span>Next.js + Supabase</span></div>
+    <h3>Education</h3>
+    <ul>
+      <li><b>Masters in Sports Management</b>, International Institute of Sports Management, Mumbai (2018–2020)</li>
+      <li><b>BBA</b>, P. Jog College of Science and Commerce, Pune (2015–2018)</li>
+      <li><b>Product Management</b>, NextLeap; SQL and Python bootcamps (Udemy); Google Data Analytics (Coursera)</li>
+    </ul>
+    <h3>Off the clock</h3>
+    <ul>
+      <li>I organise weekend football tournaments in and around Pune.</li>
+      <li>I make cricket and football content: reels, threads, takes.</li>
+    </ul>
+  </div>
+</div></section>
 
-        <div class="work-category" id="work-social">
-            <h3 class="category-title">👥 Social Products</h3>
-            <div class="projects-grid">
-                <a href="probo-rai.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <span class="project-icon">🎲</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>₹.Ai (Rai)</h4>
-                        <p>Social P2P betting with friends - invite, create events, auto-resolve</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
+<style>
+.ct{text-align:left}
+.big{font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.04em}
+.big a{display:inline-block;transition:transform .25s;color:var(--red);text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/100% 4px no-repeat}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.cl div{border-top:2px solid var(--ink);padding-top:12px}
+.cl small{display:block;font-size:13px;color:var(--mute)}
+.cl a,.cl span{font-weight:600;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px);padding-top:20px}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+  <h2 class="big">Got a market<br>to grow? <a href="mailto:kadam.akshay1010@gmail.com" class="mag">Let's talk.</a></h2>
+  <div class="cl">
+    <div><small>Email</small><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/akshaysports" target="_blank" rel="noopener">linkedin.com/in/akshaysports</a></div>
+    <div><small>Phone</small><span>+91 79721 24176</span></div>
+  </div>
+  <footer><span>© 2026 Akshay Kadam</span><span>Pune, India. Open to relocating.</span></footer>
+</div></section>
 
-                <a href="probo-clubs.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
-                        <span class="project-icon">🏛️</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>Clubs (Pulse)</h4>
-                        <p>Event sharing platform with public/private groups - 50K visitors, 10K traders</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
+<script>
+{
+const NUMS=[
+ ["1000×","platform growth supported at Probo"],
+ ["1.7×","push CTR from in-match, behaviour-led triggers"],
+ ["~5%","better match rates by consolidating liquidity"],
+ ["2–3%","less churn from WhatsApp resurrection of 60–70k users"],
+ ["95%","of farming accounts' contest volume flagged at Yeno"],
+ ["47+","streamers pitched for Yeno's creator program"]
+];
+document.getElementById('nums').innerHTML=NUMS.map(([b,s])=>`<div class="n"><b>${b}</b><span>${s}</span></div>`).join('');
 
-                <a href="probo-creators.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
-                        <span class="project-icon">✨</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>Creators</h4>
-                        <p>User-generated events platform - diversified content, reduced ops effort</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
-            </div>
-        </div>
+const JOBS=[
+ {co:"Yeno Markets",role:"Growth Product Manager",when:"May 2026 – Nov 2026 · Remote",tags:["Solana","Yes/No markets","0→1"],pts:[
+  "Designed the <b>market resolution framework</b>: sources of truth, void rules and dispute process; launched 24 beta markets.",
+  "Specced <b>market automation</b>: crypto Up/Down templates and a live-event rule engine to create and settle sports markets.",
+  "Wrote the <b>analytics and attribution specs</b> (24 core events, 9-step funnel) and built the weekly leadership report.",
+  "Built <b>wash-trading detection</b> with row-level FIFO trade matching, flagging up to 95% of farming accounts' contest volume.",
+  "Ran pre-launch growth: South Africa Meta ads at <b>3.27% CTR</b>, CPM cut 26% on rerun; the first 500 signups claimed the launch credit.",
+  "Ran paid acquisition on Bitmedia and Cointraffic across Nigeria, South Africa, Bangladesh and Mexico at 1.58% average CTR.",
+  "Built the <b>creator/KOL program</b>: pitched 47+ streamers and closed trial streams at $100–$125 against a sub-$150 cost-per-wallet target."]},
+ {co:"Vision 11",role:"Product Strategy Consultant",when:"Mar 2025 – Sep 2025 · Gurgaon",tags:["Liquidity","Crypto markets"],pts:[
+  "Set up the <b>liquidity desk</b> for low-volume sports (football, tennis) using scraped odds, with pre-match seeding models.",
+  "Built an <b>automated screenshot generator</b> that captures YouTube milestones (like live views at a timestamp) to settle creator-led events.",
+  "Integrated <b>live crypto charts</b> from Binance and TradingView for crypto price markets and automated settlement."]},
+ {co:"Probo",role:"Product Manager, Category Growth",when:"Oct 2021 – Feb 2025 · Gurgaon",tags:["India's largest opinion trading app","Social","Fantasy"],pts:[
+  "Led end-to-end product for <b>₹.Ai (Rai)</b>, an AI resolution layer that automates disputes on peer-to-peer prediction contracts.",
+  "Supported <b>1000× platform growth</b> by optimising event SKUs, running targeted campaigns and improving market efficiency.",
+  "Lifted match rates by <b>~5%</b> by consolidating fragmented low-liquidity markets to concentrate depth.",
+  "Cut churn by <b>2–3%</b> with cohort-based WhatsApp resurrection for 60–70k inactive users; lifted push CTR <b>1.7×</b>.",
+  "Built 0→1 social features: <b>Creator Tools</b> (50 creators, ₹10L/day GMV on creator events) and <b>Clubs</b> (50k visits and 10k traders a day).",
+  "Drove early fantasy formats (Fantasy Arena, Polls, Forecasts) and automated competitor tracking to tie revenue shifts to market moves."]},
+ {co:"ESPN",role:"Sales and Brand Integration",when:"2019 and 2021 · Mumbai",tags:["IPL","Sponsorship"],pts:[
+  "Executed brand integrations for the IPL and other marquee sports properties.",
+  "Worked with editorial and sponsorship teams on activation, and tracked delivery through performance reports."]}
+];
+document.getElementById('jobs').innerHTML=JOBS.map(j=>`<article class="job"><div><h3>${j.co}</h3><div class="jr">${j.role}</div><div class="jd">${j.when}</div><div class="jt">${j.tags.map(t=>`<span>${t}</span>`).join('')}</div></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 
-        <div class="work-category" id="work-probo">
-            <h3 class="category-title">🚀 Probo Core</h3>
-            <div class="projects-grid">
-                <a href="probo-fantasy.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                        <span class="project-icon">🏆</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>Fantasy Arena</h4>
-                        <p>Multi-question pools with 3x/2x multipliers - predict 3/4 questions to win</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
+const B="";
+const PROJ=[
+ ["Probo · AI","₹.Ai (Rai)","Peer-to-peer prediction contracts between friends, with an AI layer that resolves disputes.","probo-rai.html"],
+ ["Probo · Social","Clubs","Public and private groups where users share events and trade together.","probo-clubs.html"],
+ ["Probo · Social","Creator events","User-generated markets from 50 creators, about ₹10L GMV a day.","probo-creators.html"],
+ ["Probo · Fantasy","Fantasy Arena","Multi-question prediction pools with multipliers, reward logic and engagement metrics.","probo-fantasy.html"],
+ ["Probo · Retention","Resurrection engine","SQL-built cohorts that revive dormant users through WhatsApp and push.","probo-resurrection.html"],
+ ["Vision 11 · Liquidity","Liquidity desk","Pre-match seeding from scraped odds so thin sports markets still fill.","vision11-liquidity.html"],
+ ["Yeno · Integrity","Wash-trading detection","FIFO trade matching that separates real traders from contest farmers.",""],
+ ["Side project","Pitch","A Next.js and Supabase prediction league that moved my friends' WhatsApp leagues to the web.",""],
+ ["AI","OpenClaw assistant","A personal agent with memory that works across messaging platforms.","openclaw-assistant.html"]
+];
+document.getElementById('proj').innerHTML=PROJ.map(([k,t,d,u])=>u
+ ?`<a class="pc" href="${B+u}" target="_blank" rel="noopener"><span class="pk">${k}</span><h3>${t}</h3><p>${d}</p><span class="pa">Read case study →</span></a>`
+ :`<div class="pc"><span class="pk">${k}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-                <a href="probo-growth.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                        <span class="project-icon">📈</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>SKU Optimization</h4>
-                        <p>Multi-league Cricket expansion + liquidity consolidation in hero questions</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
+const JN=[
+ ["Selling","Before 2018","Left engineering, sold hoodies and jerseys to Pune colleges, then supplied Syngenta. FMCG sales during my BBA."],
+ ["Sports management","2018–2020","Masters at IISM Mumbai, because I always wanted to stay close to sport."],
+ ["ESPN","2019 · 2021","Brand integrations for the IPL. Then I chose Probo for more ownership of my work."],
+ ["Probo → Vision 11","2021–2025","Three and a half years in category growth, then liquidity and crypto markets. NextLeap's PM course on the side."],
+ ["Yeno","2026","Growth PM on a Solana Yes/No market, from resolution rules to KOL deals."]
+];
+document.getElementById('jn').innerHTML=JN.map(([b,s,p],i)=>`<div class="st${i==JN.length-1?' hot':''}"><b>${b}</b><span>${s}</span><p>${p}</p></div>`).join('');
 
-                <a href="probo-resurrection.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                        <span class="project-icon">🔄</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>User Resurrection</h4>
-                        <p>Churned vs seasonal segmentation + WhatsApp campaigns with ROI-based scaling</p>
-                        <span class="project-company">Probo</span>
-                    </div>
-                </a>
-            </div>
-        </div>
+/* career line chart */
+const svg=document.getElementById('chart');
+const PTS=[["ESPN",2019,1],["Probo",2021.8,2.4],["Vision 11",2025.2,5.6],["Yeno",2026.4,6.6],["Next",2027.4,7.8]];
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight,L=8,R=W<420?44:56,T=26,Bm=24;
+ const x=v=>L+(v-2019)/(2027.4-2019)*(W-L-R),y=v=>T+(1-v/8)*(H-T-Bm);
+ let d="",a="";
+ PTS.forEach(([n,t,v],i)=>{if(i==0){d=`M${x(t)},${y(v)}`}else{const p=PTS[i-1];d+=` H${x(t)} V${y(v)}`}});
+ const last=PTS[PTS.length-2];
+ const solid=d.split(' H').slice(0,4).join(' H');
+ a=`${solid} V${H-Bm} H${x(2019)} Z`;
+ const dash=`M${x(last[1])},${y(last[2])} H${x(2027.4)} V${y(7.8)}`;
+ let lab="";
+ PTS.forEach(([n,t,v],i)=>{
+  const cx=x(t),cy=y(v),hot=i==PTS.length-1;
+  const anc=i==0?'start':(i==PTS.length-1?'end':'middle');
+  const lx=i==PTS.length-1?cx+4:cx;
+  if(W<380&&i==2)return;
+  lab+=`<circle cx="${cx}" cy="${cy}" r="${hot?7:5}" fill="${hot?'var(--red)':'var(--ink)'}" stroke="var(--card)" stroke-width="3"/>`+
+   `<text class="tk" x="${lx}" y="${cy-12}" text-anchor="${anc}">${n}</text>`;
+ });
+ svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--yes)" stop-opacity=".28"/><stop offset="1" stop-color="var(--yes)" stop-opacity="0"/></linearGradient></defs>`+
+ `<line x1="${L}" x2="${W-R+30}" y1="${H-Bm}" y2="${H-Bm}" stroke="var(--line)"/>`+
+ `<path d="${a}" fill="url(#gf)"/><path d="${solid}" fill="none" stroke="var(--yes)" stroke-width="3" stroke-linejoin="round"/>`+
+ `<path d="${dash}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 6"/>`+
+ `<text x="${L}" y="${H-4}">2019</text><text x="${x(2027.4)}" y="${H-4}" text-anchor="end">today</text>`+lab;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
 
-        <div class="work-category" id="work-vision11">
-            <h3 class="category-title">💼 Vision 11</h3>
-            <div class="projects-grid">
-                <a href="vision11-liquidity.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                        <span class="project-icon">💧</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>Liquidity Desk</h4>
-                        <p>Pre-match seeding models for low-volume sports</p>
-                        <span class="project-company">Vision 11</span>
-                    </div>
-                </a>
+/* market buttons */
+const toast=document.getElementById('toast');
+document.getElementById('by').addEventListener('click',()=>{toast.style.color='var(--yes)';toast.textContent='Good call. Contact details are at the bottom.';setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),500)});
+document.getElementById('bn').addEventListener('click',()=>{toast.style.color='var(--red2)';toast.textContent='Fair. Let the work change your mind.';setTimeout(()=>document.getElementById('work').scrollIntoView({behavior:'smooth'}),500)});
 
-                <a href="vision11-crypto.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
-                        <span class="project-icon">₿</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>Crypto Charts Integration</h4>
-                        <p>Live Binance & TradingView API integration</p>
-                        <span class="project-company">Vision 11</span>
-                    </div>
-                </a>
-            </div>
-        </div>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        <div class="work-category" id="work-ai">
-            <h3 class="category-title">🤖 AI Projects</h3>
-            <div class="projects-grid">
-                <a href="openclaw-assistant.html" class="project-card">
-                    <div class="project-image" style="background: linear-gradient(135deg, #232526 0%, #414345 100%);">
-                        <span class="project-icon">🦾</span>
-                    </div>
-                    <div class="project-info">
-                        <h4>OpenClaw Assistant</h4>
-                        <p>Personal agentic AI with memory, multi-platform messaging, and autonomous task execution</p>
-                        <span class="project-company">Personal Project</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+/* name scramble */
+if(!still){
+ const C="ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&$";
+ document.querySelectorAll('.name span').forEach((el,k)=>{
+  const fin=el.dataset.s;let f=0;const total=26+k*8;
+  const tick=()=>{f++;el.textContent=fin.split('').map((c,i)=>f>total*(i+1)/fin.length?c:C[(Math.random()*C.length)|0]).join('');if(f<total)requestAnimationFrame(tick);else el.textContent=fin};
+  setTimeout(tick,250+k*200);
+ });
+}
 
-    <section id="experience" class="experience-section">
-        <div class="section-header">
-            <h2>Experience</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Mar 2025 - Sep 2025</span>
-                    <h4>Product Strategy Consultant</h4>
-                    <p class="company">Vision 11 (Opinion Trading) • Gurgaon</p>
-                    <p class="description">Led liquidity desk setup, built automated screenshot generators, and integrated live crypto charts.</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Oct 2021 - Feb 2025</span>
-                    <h4>Product Category Manager</h4>
-                    <p class="company">Probo • Gurgaon</p>
-                    <p class="description">Spearheaded AI resolution layer, supported 1000x growth, and led fantasy product development.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <div class="section-header">
-            <h2>Let's Connect</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="contact-content">
-            <p>I'm always open to discussing product strategy, new opportunities, or just having a chat about tech and sports.</p>
-            <div class="contact-links">
-                <a href="mailto:kadam.akshay1010@gmail.com" class="contact-link">
-                    <span class="contact-icon">📧</span>
-                    <span>kadam.akshay1010@gmail.com</span>
-                </a>
-                <a href="https://www.linkedin.com/in/akshaysports" target="_blank" class="contact-link">
-                    <span class="contact-icon">💼</span>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="tel:+917972124176" class="contact-link">
-                    <span class="contact-icon">📱</span>
-                    <span>+91 7972124176</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
-    <script>
-        // Scroll animation observer
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all animated elements
-        document.querySelectorAll('.section-header, .about-text, .about-stats, .project-card, .timeline-item, .contact-content').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Smooth scroll for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
-            } else {
-                navbar.style.boxShadow = 'none';
-            }
-        });
-
-        // Fetch Google Analytics data with caching
-        const GA_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRGbBk7XON-sQoHo4KKc70YnngyTBl2REqtIuQAKEwVvwrc5VoSDoe7nK_DRdX8PFSDg/exec';
-        const GA_API_KEY = '964e93f86d4b87780551afaf2527046c';
-        const CACHE_KEY = 'ga_analytics_cache';
-        const CACHE_DURATION = 60 * 60 * 1000; // 1 hour in ms
-        
-        function updateUI(data) {
-            document.getElementById('ga-views').textContent = formatNumber(data.pageViews || 0);
-            document.getElementById('ga-visitors').textContent = formatNumber(data.visitors || 0);
-            document.getElementById('ga-time').textContent = formatTime(data.avgSessionDuration || 0);
-        }
-        
-        async function fetchAnalytics() {
-            // Try to load from cache first (instant display)
-            const cached = localStorage.getItem(CACHE_KEY);
-            if (cached) {
-                const { data, timestamp } = JSON.parse(cached);
-                updateUI(data);
-                
-                // If cache is still fresh, don't fetch
-                if (Date.now() - timestamp < CACHE_DURATION) {
-                    return;
-                }
-            }
-            
-            // Fetch fresh data
-            try {
-                const response = await fetch(GA_SCRIPT_URL + '?key=' + GA_API_KEY);
-                const data = await response.json();
-                
-                // Update UI
-                updateUI(data);
-                
-                // Save to cache
-                localStorage.setItem(CACHE_KEY, JSON.stringify({
-                    data: data,
-                    timestamp: Date.now()
-                }));
-            } catch (error) {
-                console.log('Analytics fetch failed:', error);
-                if (!cached) {
-                    document.getElementById('ga-views').textContent = '—';
-                    document.getElementById('ga-visitors').textContent = '—';
-                    document.getElementById('ga-time').textContent = '—';
-                }
-            }
-        }
-        
-        function formatNumber(num) {
-            if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
-            return num.toString();
-        }
-        
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            if (mins > 0) return mins + 'm ' + secs + 's';
-            return secs + 's';
-        }
-        
-        // Fetch on page load
-        fetchAnalytics();
-    </script>
+/* cursor + magnetic */
+const cur=document.getElementById('cur');
+if(matchMedia('(pointer:fine)').matches&&!still){
+ let mx=0,my=0,cx=0,cy=0;
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+ const loop=()=>{cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)};loop();
+ document.querySelectorAll('a,button,.pc').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('on'));el.addEventListener('mouseleave',()=>cur.classList.remove('on'))});
+ document.querySelectorAll('.mag').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  el.addEventListener('mouseleave',()=>{el.style.transform=''});
+ });
+}else{cur.remove()}
+}
+</script>
 </body>
 </html>
