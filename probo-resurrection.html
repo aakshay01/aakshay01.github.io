@@ -1,131 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Resurrection - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            color: #333;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .project-hero .subtitle { font-size: 1.5rem; opacity: 0.8; margin-bottom: 2rem; }
-        .project-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .meta-item { background: rgba(255,255,255,0.5); padding: 0.5rem 1.5rem; border-radius: 30px; }
-        .project-content { max-width: 900px; margin: 0 auto; padding: 4rem 5%; }
-        .project-content h2 { font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
-        .project-content p, .project-content li { font-size: 1.125rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem; }
-        .project-content ul { padding-left: 1.5rem; }
-        .project-content li { margin-bottom: 0.75rem; }
-        .highlight-box { background: var(--bg-alt); border-left: 4px solid #a8edea; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 500; margin-bottom: 2rem; }
-        .back-link:hover { text-decoration: underline; }
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .result-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-        .result-card .number { font-size: 2.5rem; font-weight: 700; color: #10b981; }
-        .result-card .label { font-size: 0.9rem; color: var(--text-light); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resurrection engine · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about bringing back inactive users by separating seasonal users from truly churned users and running WhatsApp campaigns. Visitors change the inactivity window, split out seasonal users and send campaign waves on a grid of sample users. Bold red and ink portfolio style.">
+<meta name="description" content="Not every inactive user has churned. Separate the seasonal ones, then win back the rest with campaigns that pay for themselves.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.rs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.grid i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.grid i.s{background:#5b8def}.grid i.c{background:var(--red)}.grid i.b{background:var(--yes);transform:scale(1.15)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.cnt b{display:block;font:700 30px/1 "Space Grotesk",sans-serif}
+.cnt small{font-size:13px;color:var(--mute)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+.lad{display:grid;gap:8px;margin-top:6px}
+.lad button{text-align:left}
+.log{font-size:14px;font-weight:600;min-height:44px;margin-top:10px}
+@media(max-width:820px){.rs{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>🔄 User Resurrection</h1>
-            <p class="subtitle">Churned vs Seasonal Segmentation + WhatsApp Campaigns</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2024-2025</span>
-                <span class="meta-item">Growth</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2024–2025</span><span>Growth</span></div>
+  <h1 class="ttl">Resurrection engine</h1>
+  <p class="sub">Not every inactive user has churned. Separate the seasonal ones, then win back the rest with campaigns that pay for themselves.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>2–3%</b><span>churn reduction</span></div><div class="n"><b>60–70k</b><span>inactive users in the campaign cohorts</span></div><div class="n"><b>ROI-led</b><span>scaling of the campaigns that worked</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            User Resurrection was about bringing back inactive users — but smartly. The first 
-            challenge was distinguishing truly churned users from seasonal users (who naturally 
-            return during IPL, World Cup, etc.). Then, targeted WhatsApp campaigns with 
-            creatives and promotional balance for the hardest-to-win-back cohort.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Find who to win back</h2><p>Each dot is a user. Set the inactivity window, split out seasonal users, then send campaign waves. Sample cohort, illustrative return rates.</p></div>
+  <div class="demo">
+<div class="rs">
+ <div>
+  <label class="lbl" for="win">Inactive for at least <span id="wv"></span> days</label>
+  <input id="win" type="range" min="15" max="120" step="5" value="45">
+  <label class="tog"><input type="checkbox" id="sea" checked> Treat seasonal users separately</label>
+  <div class="cnt"><div><b id="c1"></b><small>to target</small></div><div><b id="c2"></b><small>seasonal, wait for IPL</small></div><div><b id="c3" class="yes"></b><small>won back</small></div></div>
+  <div class="lad">
+   <button class="btn sm" type="button" data-w="1">Wave 1 · WhatsApp creative</button>
+   <button class="btn sm" type="button" data-w="2">Wave 2 · Event-specific message</button>
+   <button class="btn sm" type="button" data-w="3">Wave 3 · Promo balance for the rest</button>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+ </div>
+ <div>
+  <div class="grid" id="grid" aria-label="Grid of 200 sample users"></div>
+  <div class="lg"><span><i style="background:var(--line)"></i>Active</span><span><i style="background:#5b8def"></i>Seasonal</span><span><i style="background:var(--red)"></i>Churned, target</span><span><i style="background:var(--yes)"></i>Won back</span></div>
+ </div>
+</div>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Insight:</strong> Not all inactive users are churned. Seasonal users 
-            will return organically. Focus resurrection efforts on true churn — and scale 
-            campaigns based on ROI, not just volume.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The insight</h3><p>Not all inactive users are churned. Seasonal users come back for the IPL or a World Cup on their own. Spending on them wastes money, so we split them out and focused on true churn.</p></div><div class="blk"><h3>My role</h3><ul><li>Built segmentation separating churned from seasonal users</li><li>Found churn reasons through data and user research</li><li>Designed the WhatsApp strategy with multiple creatives</li><li>Added promotional balance for users who still did not return</li><li>Scaled campaigns on ROI, not volume</li></ul></div></div>
+  <div><div class="blk"><h3>Approach</h3><ul><li><b>Segmentation:</b> churned vs seasonal, with a different plan for each.</li><li><b>WhatsApp:</b> personal, event-specific creatives instead of generic blasts.</li><li><b>Promo balance:</b> the last resort, only for non-returners.</li><li><b>ROI scaling:</b> measure the cost of each returned user and scale what pays back.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Built segmentation logic to distinguish churned vs seasonal users</li>
-            <li>Identified reasons for churn through data analysis and user research</li>
-            <li>Designed WhatsApp campaign strategy with multiple creatives</li>
-            <li>Implemented promotional balance for non-returners</li>
-            <li>Scaled campaigns based on ROI — doubling down on what worked</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Seasonal users are a feature, not a bug</h2>
+  <p>They come back when their sport is live. True churn needs you to understand why someone left, not just send more promos. Scaling on ROI stops you burning money on users who will never return.</p>
+  
+</div></section>
 
-        <h2>Approach</h2>
-        <ul>
-            <li><strong>Segmentation:</strong> Churned (gone forever) vs Seasonal (will return 
-            during major events) — different strategies for each</li>
-            <li><strong>WhatsApp Campaigns:</strong> Personalized messages with event-specific 
-            creatives, not generic spam</li>
-            <li><strong>Promotional Balance:</strong> For users who never came back, offer 
-            promotional balance as a last resort</li>
-            <li><strong>ROI-Based Scaling:</strong> Measure CAC of resurrected users, scale 
-            campaigns that deliver positive ROI</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">2-3%</div>
-                <div class="label">Churn Reduction</div>
-            </div>
-            <div class="result-card">
-                <div class="number">ROI+</div>
-                <div class="label">Campaign Scaling</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Smart</div>
-                <div class="label">Segmentation</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            User resurrection taught me that not all inactive users deserve the same treatment. 
-            Seasonal users are a feature, not a bug — they'll return when their sport is live. 
-            True churn requires understanding WHY they left, not just blasting promos. And 
-            ROI-based scaling ensures you're not burning money on users who'll never return.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const U=Array.from({length:200},()=>{const seasonal=r()<.3;return{d:Math.floor(seasonal?40+r()*150:r()<.45?r()*14:r()*160),seasonal,back:false,p:r()}});
+const RATE={1:.06,2:.09,3:.14},COST={1:1,2:1,3:25};let spent=0,waves=[];
+function draw(){
+ const w=+$('win').value,sep=$('sea').checked;$('wv').textContent=w;
+ let t=0,se=0,b=0;
+ $('grid').innerHTML=U.map(u=>{let c='';if(u.back){c='b';b++}else if(u.d>=w){if(sep&&u.seasonal){c='s';se++}else{c='c';t++}}return`<i class="${c}"></i>`}).join('');
+ $('c1').textContent=t;$('c2').textContent=sep?se:'–';$('c3').textContent=b;
+}
+document.querySelector('.lad').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const k=+bt.dataset.w;
+ const w=+$('win').value,sep=$('sea').checked;let n=0,sent=0;
+ U.forEach(u=>{if(!u.back&&u.d>=w&&!(sep&&u.seasonal)){sent++;const rate=u.seasonal?RATE[k]*.4:RATE[k];if(r()<rate){u.back=true;n++}}});
+ spent+=sent*COST[k];
+ $('log').textContent=`Sent to ${sent}. ${n} came back.${k===3?' Promo balance is the most expensive step, so it only goes to people the first two waves missed.':''}${!sep?' Some messages went to seasonal users who would have returned for the IPL anyway.':''}`;
+ draw()});
+['win','sea'].forEach(id=>$(id).addEventListener('input',draw));draw();
+}
+</script>
 </body>
 </html>

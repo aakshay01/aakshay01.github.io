@@ -1,151 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crypto Charts Integration - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YJSZMHL8BF');
-    </script>
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-            color: #1a1a2e;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .project-hero .subtitle { font-size: 1.5rem; opacity: 0.8; margin-bottom: 2rem; }
-        .project-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .meta-item { background: rgba(0,0,0,0.1); padding: 0.5rem 1.5rem; border-radius: 30px; }
-        .project-content { max-width: 900px; margin: 0 auto; padding: 4rem 5%; }
-        .project-content h2 { font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
-        .project-content p, .project-content li { font-size: 1.125rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem; }
-        .project-content ul { padding-left: 1.5rem; }
-        .project-content li { margin-bottom: 0.75rem; }
-        .highlight-box { background: var(--bg-alt); border-left: 4px solid #fcb69f; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 500; margin-bottom: 2rem; }
-        .back-link:hover { text-decoration: underline; }
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .result-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-        .result-card .number { font-size: 2.5rem; font-weight: 700; color: #f6ad55; }
-        .result-card .label { font-size: 0.9rem; color: var(--text-light); }
-        .problem-box { background: #fff5f5; border-left: 4px solid #e53e3e; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .solution-box { background: #f0fff4; border-left: 4px solid #38a169; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live crypto charts · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about embedding live crypto price charts into prediction market pages so users do not switch apps. Visitors watch a simulated live candlestick chart, call Up or Down, and see the round settle. Bold red and ink portfolio style.">
+<meta name="description" content="Crypto traders kept leaving to check charts elsewhere. We put the chart where the trade happens.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(16px,3vw,32px)}
+.fig{position:relative;height:320px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--mute)}
+.side .big{font-size:clamp(28px,3.4vw,40px)}
+.side small{display:block;font-size:13px;color:var(--mute);margin-top:14px}
+.ud{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ud button{min-height:52px;border:0;border-radius:12px;font:700 17px "Space Grotesk",sans-serif;cursor:pointer}
+.ud .u{background:color-mix(in srgb,var(--yes) 16%,var(--card));color:var(--yes)}
+.ud .d{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--red2)}
+.ud button:disabled{opacity:.45;cursor:default}
+.rs{font-weight:600;min-height:48px;margin-top:12px}
+@media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}.fig{height:260px}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>₿ Crypto Charts Integration</h1>
-            <p class="subtitle">Live Charts for Better Trading Decisions</p>
-            <div class="project-meta">
-                <span class="meta-item">Vision 11</span>
-                <span class="meta-item">2025</span>
-                <span class="meta-item">Product Strategy</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Vision 11</span><span>2025</span><span>Product strategy</span></div>
+  <h1 class="ttl">Live crypto charts</h1>
+  <p class="sub">Crypto traders kept leaving to check charts elsewhere. We put the chart where the trade happens.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>+20%</b><span>average time spent by crypto users</span></div><div class="n"><b>1</b><span>screen for analysis and trading</span></div><div class="n"><b>Live</b><span>Binance and TradingView data</span></div></div></section>
 
-        <h2>The Problem</h2>
-        <div class="problem-box">
-            <strong>Multi-screen trading friction.</strong> Users trading on crypto prediction 
-            events had to constantly switch between the platform and external charting tools 
-            (TradingView, Binance) to make informed decisions. This context-switching hurt 
-            engagement and made the trading experience feel fragmented.
-        </div>
-        
-        <p>
-            Crypto traders rely heavily on technical analysis — candlestick patterns, support/resistance 
-            levels, volume indicators. Without charts in-app, users were forced to juggle multiple 
-            screens, reducing their time on platform and making the experience feel incomplete 
-            compared to dedicated trading apps.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Call the next minute</h2><p>Read the chart, call Up or Down, and the round settles against the price you started at. Prices here are simulated.</p></div>
+  <div class="demo">
+<div class="cg">
+ <div class="fig"><svg id="ch" role="img" aria-label="Simulated live candlestick chart of Bitcoin"></svg></div>
+ <div class="side">
+  <div style="font-weight:600">BTC / USDT</div>
+  <div class="big" id="px"></div>
+  <small>Round ends in</small><div class="big" id="cd">–</div>
+  <div class="ud"><button class="u" id="up" type="button">Up</button><button class="d" id="dn" type="button">Down</button></div>
+  <div class="rs" id="rs" aria-live="polite">Make a call to start a 15-second round.</div>
+ </div>
+</div>
+  </div>
+</div></section>
 
-        <h2>The Solution</h2>
-        <div class="solution-box">
-            <strong>Native chart integration:</strong> Embedded live crypto charts directly 
-            into the prediction event pages using Binance and TradingView APIs. Users could 
-            now analyze price action and place trades in a single view.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The problem</h3><p>Users trading crypto events kept switching to TradingView or Binance to read the chart. Every switch was a chance to leave, and the product felt incomplete next to a real trading app.</p></div><div class="blk"><h3>The solution</h3><p>We embedded live charts on the event pages using the Binance and TradingView APIs, so users could read price action and trade in one view. The same feeds supported automated settlement.</p></div></div>
+  <div><div class="blk"><h3>My role</h3><ul><li>Spotted the engagement gap in session analysis</li><li>Evaluated building charts natively vs integrating APIs</li><li>Defined requirements and placement on the page</li><li>Coordinated the integration with engineering</li><li>Tracked engagement after launch</li></ul></div></div>
+</div></section>
 
-        <h2>Implementation</h2>
-        <ul>
-            <li><strong>Binance API:</strong> Real-time price data and candlestick feeds for accurate, low-latency charts</li>
-            <li><strong>TradingView Widgets:</strong> Professional-grade charting with indicators, drawing tools, and timeframe controls</li>
-            <li><strong>Contextual Placement:</strong> Charts embedded directly on event pages, above the trading interface</li>
-            <li><strong>Mobile Optimization:</strong> Responsive charts that worked seamlessly on mobile devices</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Remove reasons to leave</h2>
+  <p>Users did not need more events. They needed better context for the ones they were already trading. Bringing the tools they used elsewhere into the product made it feel complete.</p>
+  <p class="key">Every tab switch is a possible drop-off. Integrate the tools your users already rely on.</p>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Identified engagement gap through user session analysis</li>
-            <li>Evaluated charting solutions (native build vs. API integration)</li>
-            <li>Defined integration requirements and UX placement</li>
-            <li>Coordinated API integration with engineering</li>
-            <li>Monitored engagement metrics post-launch</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">+20%</div>
-                <div class="label">Avg Time Spent (Crypto Users)</div>
-            </div>
-            <div class="result-card">
-                <div class="number">1</div>
-                <div class="label">Single Screen Experience</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Live</div>
-                <div class="label">Real-time Data</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            This project reinforced that reducing friction often matters more than adding features. 
-            Users didn't need more prediction events — they needed better context for the ones 
-            they were already trading. By bringing external tools in-house, we made the platform 
-            feel more complete and professional.
-        </p>
-
-        <div class="highlight-box">
-            <strong>Key Insight:</strong> Engagement isn't just about content — it's about 
-            removing reasons to leave. Every tab switch is a potential drop-off. Integrate 
-            the tools your users are already using elsewhere.
-        </div>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);const svg=$('ch');
+let p=97400,C=[],call=null,strike=0,left=0;
+const nc=o=>{let h=o,l=o,c=o;for(let i=0;i<6;i++){c+= (Math.random()-.49)*42;h=Math.max(h,c);l=Math.min(l,c)}return{o,h,l,c}};
+for(let i=0;i<40;i++){const k=nc(p);C.push(k);p=k.c}
+let cur={o:p,h:p,l:p,c:p};
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,R=W<520?56:70,T=14,B=22;
+ const all=[...C.slice(W<520?-24:-40),cur],hi=Math.max(...all.map(k=>k.h)),lo=Math.min(...all.map(k=>k.l));
+ const y=v=>T+(hi-v)/(hi-lo||1)*(H-T-B),bw=(W-R-8)/all.length;
+ let g='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="0" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${W-R+6}" y="${y(v)+4}">${Math.round(v).toLocaleString('en-US')}</text>`}
+ const cs=all.map((k,i)=>{const x=4+i*bw+bw/2,up=k.c>=k.o,col=up?'var(--yes)':'var(--red)';return`<line x1="${x}" x2="${x}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}"/><rect x="${x-bw*.32}" y="${y(Math.max(k.o,k.c))}" width="${bw*.64}" height="${Math.max(1.5,Math.abs(y(k.o)-y(k.c)))}" fill="${col}"/>`}).join('');
+ const sl=call?`<line x1="0" x2="${W-R}" y1="${y(strike)}" y2="${y(strike)}" stroke="var(--ink)" stroke-dasharray="5 5"/><text x="6" y="${y(strike)-6}" style="fill:var(--ink)">Your start ${Math.round(strike).toLocaleString('en-US')}</text>`:'';
+ svg.innerHTML=g+cs+sl;
+ $('px').textContent='$'+Math.round(cur.c).toLocaleString('en-US');
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+let t=0;
+setInterval(()=>{t++;cur.c+=(Math.random()-.49)*36;cur.h=Math.max(cur.h,cur.c);cur.l=Math.min(cur.l,cur.c);
+ if(t%6===0){C.push(cur);if(C.length>60)C.shift();cur={o:cur.c,h:cur.c,l:cur.c,c:cur.c}}
+ if(call){left-=.5;$('cd').textContent=Math.max(0,Math.ceil(left))+'s';if(left<=0){const up=cur.c>strike,win=(call==='up')===up;$('rs').innerHTML=`Closed at $${Math.round(cur.c).toLocaleString('en-US')}. <span class="${win?'yes':'no'}">${win?'You called it.':'Not this time.'}</span> No tab switch needed.`;call=null;$('up').disabled=$('dn').disabled=false;$('cd').textContent='–'}}
+ draw()},500);
+function go(d){call=d;strike=cur.c;left=15;$('up').disabled=$('dn').disabled=true;$('rs').textContent=`Called ${d==='up'?'Up':'Down'} from $${Math.round(strike).toLocaleString('en-US')}.`}
+$('up').addEventListener('click',()=>go('up'));$('dn').addEventListener('click',()=>go('down'));
+}
+</script>
 </body>
 </html>

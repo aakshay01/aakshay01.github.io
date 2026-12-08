@@ -1,377 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Understanding Prediction Markets - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 8rem 5% 4rem;
-        }
-        .project-hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        .project-hero .subtitle {
-            font-size: 1.25rem;
-            opacity: 0.9;
-            max-width: 500px;
-        }
-        .project-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-        .project-content h2 {
-            font-size: 1.75rem;
-            margin: 3rem 0 1.5rem;
-            color: var(--text);
-        }
-        .project-content h2:first-of-type {
-            margin-top: 0;
-        }
-        .project-content p, .project-content li {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-bottom: 1.25rem;
-        }
-        .project-content ul {
-            padding-left: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .project-content li {
-            margin-bottom: 0.75rem;
-        }
-        .highlight-box {
-            background: var(--bg-alt);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            border-radius: 0 12px 12px 0;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        
-        /* Event Card Demo */
-        .demo-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            margin: 2rem 0 3rem;
-            align-items: start;
-        }
-        @media (max-width: 768px) {
-            .demo-section {
-                grid-template-columns: 1fr;
-            }
-        }
-        .event-card {
-            background: #f8f9fa;
-            border-radius: 16px;
-            padding: 1.5rem;
-        }
-        .event-header {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .event-icon {
-            width: 44px;
-            height: 44px;
-            background: #e9ecef;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-        }
-        .event-cat {
-            font-size: 0.7rem;
-            color: #868e96;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .event-q {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-top: 0.2rem;
-        }
-        .event-prob {
-            text-align: center;
-            padding: 1.5rem 0;
-        }
-        .prob-num {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .prob-label {
-            font-size: 1rem;
-            color: #868e96;
-        }
-        .prob-bar {
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 4px;
-            margin: 1rem 0;
-        }
-        .prob-fill {
-            height: 100%;
-            width: 60%;
-            background: var(--primary);
-            border-radius: 4px;
-        }
-        .event-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .btn-yes, .btn-no {
-            padding: 0.75rem;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 600;
-        }
-        .btn-yes {
-            background: #40c057;
-            color: white;
-        }
-        .btn-no {
-            background: #fa5252;
-            color: white;
-        }
-        .btn-price {
-            display: block;
-            font-size: 1.25rem;
-            margin-top: 0.25rem;
-        }
-        .event-formula {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            color: #868e96;
-            background: white;
-            padding: 0.75rem;
-            border-radius: 8px;
-        }
-        .f-yes { color: #40c057; font-weight: 600; }
-        .f-no { color: #fa5252; font-weight: 600; }
-        .f-total { font-weight: 700; color: var(--text); }
-        
-        .explain-list {
-            list-style: none;
-            padding: 0;
-        }
-        .explain-list li {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            align-items: flex-start;
-        }
-        .explain-num {
-            width: 32px;
-            height: 32px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-        .explain-text strong {
-            display: block;
-            color: var(--text);
-            margin-bottom: 0.25rem;
-        }
-        .explain-text span {
-            font-size: 0.95rem;
-        }
-        
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 2rem 0;
-            font-size: 1rem;
-        }
-        .comparison-table th, .comparison-table td {
-            padding: 1rem 0;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-            color: var(--text-light);
-        }
-        .comparison-table th {
-            font-weight: 600;
-            color: var(--text);
-        }
-        .comparison-table td:first-child {
-            font-weight: 500;
-            color: var(--text);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction markets, explained · Akshay Kadam</title>
+<meta name="claude:search" content="An explainer page about how prediction markets work: contracts that pay ₹10 if an event happens, prices as probabilities, peer-to-peer matching and exiting early. Visitors move the price, buy Yes or No, react to news and sell early. Bold red and ink portfolio style.">
+<meta name="description" content="How peer-to-peer trading turns opinions into probabilities, in one market you can play with.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.mc{border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--bg)}
+.mc h3{font-size:22px;margin:8px 0 12px}
+.prob{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.bar{height:12px;border-radius:6px;background:color-mix(in srgb,var(--red) 30%,var(--alt));overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--yes);transition:width .4s}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bs button{min-height:52px;border:0;border-radius:12px;font:700 16px "Space Grotesk",sans-serif;cursor:pointer}
+.bs .y{background:color-mix(in srgb,var(--yes) 16%,var(--card));color:var(--yes)}
+.bs .n{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--red2)}
+.news{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pos{border-radius:16px;background:var(--alt);padding:16px;min-height:120px}
+.pos .big{font-size:clamp(30px,3.6vw,44px)}
+.pos small{display:block;font-size:13px;color:var(--mute)}
+.lg{font-size:14px;margin-top:12px;min-height:44px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.how div{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+.how b{display:block;font:700 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-size:13px;color:var(--mute)}
+.cmp td:last-child{font-weight:600}
+@media(max-width:820px){.pm{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>📈 Prediction Markets</h1>
-            <p class="subtitle">How peer-to-peer trading turns opinions into probabilities</p>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Explainer</span><span>Contracts</span><span>Pricing</span></div>
+  <h1 class="ttl">Prediction markets, explained</h1>
+  <p class="sub">How peer-to-peer trading turns opinions into probabilities, in one market you can play with.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>₹10</b><span>paid per contract if the event happens</span></div><div class="n"><b>Price = %</b><span>a ₹6 YES means about a 60% chance</span></div><div class="n"><b>Exit anytime</b><span>sell before the event ends</span></div></div></section>
 
-        <h2>How It Works</h2>
-        
-        <div class="demo-section">
-            <div class="event-card">
-                <div class="event-header">
-                    <div class="event-icon">🤖</div>
-                    <div>
-                        <div class="event-cat">Tech • AI</div>
-                        <div class="event-q">Will Google have the best AI model by end of February?</div>
-                    </div>
-                </div>
-                <div class="event-prob">
-                    <span class="prob-num">60%</span>
-                    <span class="prob-label">chance</span>
-                    <div class="prob-bar"><div class="prob-fill"></div></div>
-                </div>
-                <div class="event-buttons">
-                    <div class="btn-yes">Buy Yes<span class="btn-price">₹6</span></div>
-                    <div class="btn-no">Buy No<span class="btn-price">₹4</span></div>
-                </div>
-                <div class="event-formula">
-                    <span class="f-yes">YES ₹6</span> + <span class="f-no">NO ₹4</span> = <span class="f-total">₹10 Contract</span>
-                </div>
-            </div>
-            
-            <ul class="explain-list">
-                <li>
-                    <span class="explain-num">1</span>
-                    <div class="explain-text">
-                        <strong>₹10 Contract</strong>
-                        <span>Each contract settles at ₹10 if true, ₹0 if false. Buy YES at ₹6 → win ₹10 (profit ₹4) or lose ₹6.</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="explain-num">2</span>
-                    <div class="explain-text">
-                        <strong>Peer-to-Peer</strong>
-                        <span>Your YES ₹6 matches someone's NO ₹4. No bookmaker—traders trade against each other.</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="explain-num">3</span>
-                    <div class="explain-text">
-                        <strong>Exit Anytime</strong>
-                        <span>Price rises to ₹8? Sell and lock in ₹2 profit—no need to wait for the event.</span>
-                    </div>
-                </li>
-                <li>
-                    <span class="explain-num">4</span>
-                    <div class="explain-text">
-                        <strong>Price = Probability</strong>
-                        <span>₹6 price means 60% implied probability. Prices update in real-time as news breaks.</span>
-                    </div>
-                </li>
-            </ul>
-        </div>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Trade one market</h2><p>Buy a side, then hit the news buttons and watch your position change. Sell early or hold to settlement. Sample market.</p></div>
+  <div class="demo">
+<div class="pm">
+ <div class="mc">
+  <span class="chip">Tech · AI</span>
+  <h3>Will Google have the best AI model at the end of the quarter?</h3>
+  <div class="prob"><span class="big" id="pc"></span><span style="color:var(--mute)">chance</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="bs"><button class="y" id="by" type="button"></button><button class="n" id="bn" type="button"></button></div>
+  <div class="news"><button class="btn sm" type="button" data-d="1">Good news for Google</button><button class="btn sm" type="button" data-d="-1">Rival launches a model</button></div>
+ </div>
+ <div>
+  <div class="pos" id="pos"></div>
+  <div class="row" style="margin-top:12px"><button class="btn solid sm" id="sell" type="button">Sell now</button><button class="btn sm" id="hold" type="button">Hold to settlement</button></div>
+  <div class="lg" id="lg" aria-live="polite"></div>
+ </div>
+</div>
+<div class="how">
+ <div><b>₹10 contract</b>Settles at ₹10 if true, ₹0 if false. Buy YES at ₹6: win ₹4 or lose ₹6.</div>
+ <div><b>Peer to peer</b>Your YES at ₹6 matches someone’s NO at ₹4. No bookmaker.</div>
+ <div><b>Exit anytime</b>Price rises to ₹8? Sell and lock in ₹2 a contract.</div>
+ <div><b>Price = probability</b>₹6 means about 60%. It moves as news breaks.</div>
+</div>
+  </div>
+</div></section>
 
-        <h2>Why Prediction Markets Matter</h2>
-        <p>
-            Prediction markets aggregate dispersed information into a single number—the price. Unlike polls 
-            or expert opinions, traders have "skin in the game." They're incentivized to be right, not just 
-            sound right.
-        </p>
-        <ul>
-            <li><strong>More Accurate:</strong> Studies show they outperform polls and expert forecasts</li>
-            <li><strong>Real-Time:</strong> Prices update instantly as news breaks</li>
-            <li><strong>Self-Correcting:</strong> Bad predictions cost money, filtering out noise</li>
-        </ul>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>Why they matter</h3><p>A prediction market turns scattered opinions into one number: the price. Unlike a poll, traders have something at stake, so they are rewarded for being right, not for sounding right.</p><ul><li><b>Real time:</b> prices move the moment news breaks.</li><li><b>Self-correcting:</b> bad predictions cost money, which filters out noise.</li><li><b>Often accurate:</b> research has found markets compare well with polls and expert forecasts.</li></ul></div></div>
+  <div><div class="blk"><h3>Prediction markets vs sports betting</h3><div class="scroll"><table class="cmp"><thead><tr><th></th><th>Sports betting</th><th>Prediction market</th></tr></thead><tbody><tr><td>Counterparty</td><td>Bookmaker</td><td>Other traders</td></tr><tr><td>Pricing</td><td>Set by the house</td><td>Set by the market</td></tr><tr><td>Exit early</td><td>Usually not</td><td>Any time</td></tr><tr><td>Fees</td><td>Margin built into odds</td><td>Small trading fee</td></tr><tr><td>Topics</td><td>Sports, casino</td><td>Almost anything</td></tr></tbody></table></div></div></div>
+</div></section>
 
-        <h2>PM vs Traditional Betting</h2>
-        <table class="comparison-table">
-            <tr>
-                <th>Aspect</th>
-                <th>Sports Betting</th>
-                <th>Prediction Markets</th>
-            </tr>
-            <tr>
-                <td>Counterparty</td>
-                <td>Bookmaker (house)</td>
-                <td>Other traders (P2P)</td>
-            </tr>
-            <tr>
-                <td>Pricing</td>
-                <td>Bookmaker sets odds</td>
-                <td>Market-driven</td>
-            </tr>
-            <tr>
-                <td>Exit</td>
-                <td>Usually can't sell</td>
-                <td>Trade anytime</td>
-            </tr>
-            <tr>
-                <td>House Edge</td>
-                <td>5-15%</td>
-                <td>Small fee only</td>
-            </tr>
-            <tr>
-                <td>Topics</td>
-                <td>Sports, casino</td>
-                <td>Anything</td>
-            </tr>
-        </table>
+<section class="band learn"><div class="wrap">
+  <h2>Still early</h2>
+  <p>Companies are starting to run internal markets for forecasting, news outlets show live probabilities, blockchain markets settle in the open, and AI agents may soon trade alongside people. The core idea stays simple: a price is a belief you can act on.</p>
+  
+</div></section>
 
-        <h2>The Future</h2>
-        <p>Prediction markets are still early. We're seeing growth in:</p>
-        <ul>
-            <li><strong>Corporate forecasting:</strong> Companies using internal PMs for decisions</li>
-            <li><strong>News dashboards:</strong> Real-time probabilities for elections, geopolitics</li>
-            <li><strong>DeFi:</strong> Blockchain-based markets with transparent settlement</li>
-            <li><strong>AI integration:</strong> LLMs as market participants at scale</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 3rem;">Back to Portfolio</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let y=6,pos=null;const Q=10;
+function draw(){
+ $('pc').textContent=Math.round(y*10)+'%';$('bar').style.width=y*10+'%';
+ $('by').textContent=`Buy Yes ₹${y.toFixed(1)}`;$('bn').textContent=`Buy No ₹${(10-y).toFixed(1)}`;
+ if(!pos){$('pos').innerHTML='<small>Your position</small><div style="font-weight:600;margin-top:8px">None yet. Buy 10 contracts on either side.</div>';return}
+ const now=pos.s==='Yes'?y:10-y,pl=(now-pos.p)*Q;
+ $('pos').innerHTML=`<small>Your position</small><div style="font-weight:600;margin:6px 0 10px">${Q} × ${pos.s} at ₹${pos.p.toFixed(1)}</div><small>Value now</small><div class="big ${pl>=0?'yes':'no'}">${pl>=0?'+':'−'}₹${Math.abs(pl).toFixed(0)}</div>`;
+}
+function buy(s){if(pos){$('lg').textContent='Sell or settle your current position first.';return}pos={s,p:s==='Yes'?y:10-y};$('lg').textContent=`Matched with a trader on the other side at ₹${(10-pos.p).toFixed(1)}. Together you fund ₹10 a contract.`;draw()}
+$('by').addEventListener('click',()=>buy('Yes'));$('bn').addEventListener('click',()=>buy('No'));
+document.querySelector('.news').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;y=Math.min(9.5,Math.max(.5,y+ +b.dataset.d*(.5+Math.random())));y=Math.round(y*2)/2;$('lg').textContent=+b.dataset.d>0?'Traders bid YES up.':'Traders sell YES down.';draw()});
+$('sell').addEventListener('click',()=>{if(!pos)return;const now=pos.s==='Yes'?y:10-y,pl=(now-pos.p)*Q;$('lg').innerHTML=`Sold at ₹${now.toFixed(1)}. <b class="${pl>=0?'yes':'no'}">${pl>=0?'Profit':'Loss'} ₹${Math.abs(pl).toFixed(0)}</b>, without waiting for the result.`;pos=null;draw()});
+$('hold').addEventListener('click',()=>{if(!pos)return;const happened=Math.random()<y/10,win=(pos.s==='Yes')===happened,pl=win?(10-pos.p)*Q:-pos.p*Q;$('lg').innerHTML=`Settled ${happened?'YES':'NO'}. <b class="${pl>=0?'yes':'no'}">${pl>=0?'+':'−'}₹${Math.abs(pl).toFixed(0)}</b>.`;pos=null;y=6;draw()});
+draw();
+}
+</script>
 </body>
 </html>

@@ -1,151 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liquidity Desk - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YJSZMHL8BF');
-    </script>
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .project-hero .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
-        .project-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .meta-item { background: rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; border-radius: 30px; }
-        .project-content { max-width: 900px; margin: 0 auto; padding: 4rem 5%; }
-        .project-content h2 { font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
-        .project-content p, .project-content li { font-size: 1.125rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem; }
-        .project-content ul { padding-left: 1.5rem; }
-        .project-content li { margin-bottom: 0.75rem; }
-        .highlight-box { background: var(--bg-alt); border-left: 4px solid #4facfe; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 500; margin-bottom: 2rem; }
-        .back-link:hover { text-decoration: underline; }
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .result-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-        .result-card .number { font-size: 2.5rem; font-weight: 700; color: #4facfe; }
-        .result-card .label { font-size: 0.9rem; color: var(--text-light); }
-        .problem-box { background: #fff5f5; border-left: 4px solid #e53e3e; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .solution-box { background: #f0fff4; border-left: 4px solid #38a169; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity desk · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about an internal liquidity desk that converted bookmaker odds into fair Yes/No contract prices so new users were not trading against manipulated prices. Visitors convert odds to prices and switch the desk on and off on an order book. Bold red and ink portfolio style.">
+<meta name="description" content="New users were making their first trade at manipulated prices, losing and leaving. Fair prices on day one fixed that.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.lq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.cv div{border-radius:14px;padding:14px;background:var(--bg);border:1px solid var(--line)}
+.cv small{display:block;font-size:13px;color:var(--mute)}
+.fx{font-size:14px;color:var(--mute)}
+.ob{border:2px solid var(--ink);border-radius:16px;padding:16px}
+.obh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.lv{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0;font-variant-numeric:tabular-nums}
+.lv .tr{height:22px;background:var(--alt);border-radius:5px;overflow:hidden}
+.lv .fl{height:100%;border-radius:5px;transition:width .3s}
+.lv.y .fl{background:var(--yes)}.lv.n .fl{background:var(--red)}
+.lv.desk span:first-child{font-weight:700}
+.fill{margin-top:14px;font-weight:600;min-height:48px}
+@media(max-width:820px){.lq{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>💧 Liquidity Desk</h1>
-            <p class="subtitle">Solving Low-Liquidity Market Manipulation</p>
-            <div class="project-meta">
-                <span class="meta-item">Vision 11</span>
-                <span class="meta-item">2025</span>
-                <span class="meta-item">Product Strategy</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Vision 11</span><span>2025</span><span>Product strategy</span></div>
+  <h1 class="ttl">Liquidity desk</h1>
+  <p class="sub">New users were making their first trade at manipulated prices, losing and leaving. Fair prices on day one fixed that.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>+5%</b><span>new-user retention after the first trade</span></div><div class="n"><b>+10%</b><span>match rate improvement</span></div><div class="n"><b>35→45%</b><span>football match rate</span></div></div></section>
 
-        <h2>The Problem</h2>
-        <div class="problem-box">
-            <strong>Low liquidity events were hurting new users.</strong> In sports categories 
-            with thin order books, power users could easily manipulate prices — buying up 
-            liquidity and moving markets to their advantage. New users entering these markets 
-            faced unfair pricing, leading to poor first-trade experiences and high drop-off rates.
-        </div>
-        
-        <p>
-            This was particularly acute in non-cricket sports like Football, where trading 
-            volume was lower but user interest was growing. The result: new users would make 
-            their first trade at manipulated prices, lose, and never return.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Price a contract from the odds</h2><p>Drag the bookmaker odds. The desk turns them into a ₹10 Yes/No price, then quotes at that price so a power user cannot push it around. Sample market.</p></div>
+  <div class="demo">
+<div class="lq">
+ <div>
+  <div style="font-weight:600;margin-bottom:10px">Will Arsenal beat Chelsea?</div>
+  <label class="lbl" for="od">Bookmaker decimal odds for Arsenal: <span id="odv"></span></label>
+  <input id="od" type="range" min="1.2" max="8" step="0.05" value="2.5">
+  <div class="cv"><div><small>Fair YES price</small><span class="big yes" id="yp"></span></div><div><small>Fair NO price</small><span class="big no" id="np"></span></div></div>
+  <p class="fx" id="fx"></p>
+ </div>
+ <div class="ob">
+  <div class="obh"><b>Order book, YES side</b><label class="row" style="gap:8px;font-weight:600;cursor:pointer"><input type="checkbox" id="desk" style="width:22px;height:22px;accent-color:var(--red)"> Liquidity desk on</label></div>
+  <div id="book"></div>
+  <button class="btn solid sm" id="buy" type="button" style="margin-top:12px">New user buys 20 YES</button>
+  <div class="fill" id="fill" aria-live="polite"></div>
+ </div>
+</div>
+  </div>
+</div></section>
 
-        <h2>The Solution</h2>
-        <div class="solution-box">
-            <strong>Liquidity Desk:</strong> An internal system that scraped real-time odds 
-            from established betting markets, converted them to the ₹10 yes/no contract format, 
-            and provided internal liquidity at fair market prices.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The problem</h3><p>Thin order books in sports like football let power users buy up liquidity and move prices. New users then made their first trade at an unfair price, lost and never came back.</p></div><div class="blk"><h3>The solution</h3><p>An internal desk scraped live odds from established betting markets, converted them into the ₹10 Yes/No format (2.5 odds becomes ₹4 YES / ₹6 NO) and quoted at those prices, updating as the odds moved.</p></div></div>
+  <div><div class="blk"><h3>My role</h3><ul><li>Found the new-user drop-off through funnel analysis</li><li>Designed the desk workflow and pricing models</li><li>Coordinated the odds scraping setup</li><li>Built dashboards for liquidity coverage</li><li>Trained ops on market-making</li></ul></div></div>
+</div></section>
 
-        <h2>How It Worked</h2>
-        <ul>
-            <li><strong>Odds Scraping:</strong> Real-time odds from major betting markets served as the source of truth for fair pricing</li>
-            <li><strong>Price Conversion:</strong> Betting odds converted to ₹10 yes/no format (e.g., 2.5 odds → ₹4 YES / ₹6 NO)</li>
-            <li><strong>Internal Market Making:</strong> Team provided liquidity at converted prices, ensuring new users always had fair prices to trade against</li>
-            <li><strong>Dynamic Updates:</strong> Prices updated in real-time as betting market odds shifted</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Liquidity is a trust signal</h2>
+  <p>Users who get a fair price on their first trade are far more likely to come back. Sometimes the best product work is infrastructure users never see but always feel.</p>
+  <p class="key">Retention on a trading app starts with a fair first trade. Liquidity is a product problem, not just an ops problem.</p>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Identified the new user drop-off problem through funnel analysis</li>
-            <li>Designed the liquidity desk workflow and pricing models</li>
-            <li>Coordinated odds scraping infrastructure setup</li>
-            <li>Built monitoring dashboards for liquidity coverage</li>
-            <li>Trained ops team on market-making operations</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">+5%</div>
-                <div class="label">New User Retention (Post 1st Trade)</div>
-            </div>
-            <div class="result-card">
-                <div class="number">+10%</div>
-                <div class="label">Match Rate Improvement</div>
-            </div>
-            <div class="result-card">
-                <div class="number">35→45%</div>
-                <div class="label">Football Match Rate</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            The Liquidity Desk taught me that market health directly impacts user experience. 
-            In prediction markets, liquidity isn't just a trading metric — it's a trust signal. 
-            Users who get fair prices on their first trade are far more likely to return. 
-            Sometimes the best product solution isn't a feature, it's infrastructure that users 
-            never see but always feel.
-        </p>
-
-        <div class="highlight-box">
-            <strong>Key Insight:</strong> New user retention in trading platforms isn't just 
-            about UX — it's about ensuring their first trade happens at a fair price. 
-            Liquidity is a product problem, not just an ops problem.
-        </div>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const r2=x=>Math.round(x*2)/2;
+function fair(){const o=+$('od').value,y=Math.min(9.5,Math.max(.5,r2(10/o)));return{o,y,n:10-y}}
+function book(){
+ const f=fair(),d=$('desk').checked;
+ // thin book: a power user has bought up the cheap asks
+ const asks=d?[[f.y,40,1],[f.y+.5,25,1],[f.y+1,15,0]]:[[Math.min(9.5,f.y+2.5),6,0],[Math.min(9.5,f.y+3),8,0],[Math.min(9.5,f.y+3.5),10,0]];
+ return{f,asks:asks.map(([p,q,k])=>[Math.min(9.5,p),q,k])};
+}
+function draw(){
+ const {f,asks}=book();
+ $('odv').textContent=f.o.toFixed(2);$('yp').textContent='₹'+f.y;$('np').textContent='₹'+f.n;
+ $('fx').textContent=`Odds of ${f.o.toFixed(2)} imply a ${Math.round(100/f.o)}% chance, so YES is worth about ₹${f.y} on a ₹10 contract and NO ₹${f.n}.`;
+ $('book').innerHTML=asks.map(([p,q,k])=>`<div class="lv y ${k?'desk':''}"><span>₹${p}</span><div class="tr"><div class="fl" style="width:${q/40*100}%"></div></div><span>${q} qty${k?' · desk':''}</span></div>`).join('');
+}
+$('buy').addEventListener('click',()=>{const {f,asks}=book();let need=20,cost=0;for(const [p,q] of asks){const t=Math.min(need,q);cost+=t*p;need-=t;if(!need)break}
+ const got=20-need,avg=got?cost/got:0;
+ $('fill').innerHTML=$('desk').checked?`<span class="yes">Filled 20 at an average ₹${avg.toFixed(2)}, close to the fair ₹${f.y}.</span>`:`<span class="no">Only ${got} filled at an average ₹${avg.toFixed(2)}, against a fair ₹${f.y}. A bad first trade.</span>`});
+['od','desk'].forEach(id=>$(id).addEventListener('input',()=>{$('fill').textContent='';draw()}));draw();
+}
+</script>
 </body>
 </html>

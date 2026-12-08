@@ -1,196 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creators - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            color: #333;
-        }
-        .project-hero .subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-            color: #555;
-        }
-        .project-meta {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .meta-item {
-            background: rgba(255,255,255,0.5);
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-            color: #333;
-        }
-        .project-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-        .project-content h2 {
-            font-size: 2rem;
-            margin: 3rem 0 1.5rem;
-            color: var(--primary);
-        }
-        .project-content p, .project-content li {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-        .project-content ul {
-            padding-left: 1.5rem;
-        }
-        .project-content li {
-            margin-bottom: 0.75rem;
-        }
-        .highlight-box {
-            background: var(--bg-alt);
-            border-left: 4px solid #ff9a9e;
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            border-radius: 0 12px 12px 0;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .result-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-        .result-card .number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #ff6b6b;
-        }
-        .result-card .label {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator events · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about a creator program where power users create events with their name on them. Visitors build an event card and watch a quality checklist approve it. Bold red and ink portfolio style.">
+<meta name="description" content="Power users create events with their name on the card. More variety, less ops work.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.fld{margin-bottom:14px}
+.card{border-radius:18px;padding:20px;background:var(--bg);border:2px solid var(--ink)}
+.card .by{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif}
+.card h3{font-size:22px;margin:14px 0}
+.card .pr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card .pr span{text-align:center;font:700 16px "Space Grotesk",sans-serif;padding:12px;border-radius:12px}
+.py{background:color-mix(in srgb,var(--yes) 15%,transparent);color:var(--yes)}
+.pnn{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red2)}
+.chk{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chk i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;background:var(--alt);color:var(--mute)}
+.chk li.ok i{background:var(--yes);color:#fff}
+.st{margin-top:14px;font-weight:600;min-height:24px}
+@media(max-width:760px){.cr{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>✨ Creators</h1>
-            <p class="subtitle">User-Generated Events Platform — Scale Content, Reduce Ops</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2022-2023</span>
-                <span class="meta-item">Product Owner</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2022–2023</span><span>Product owner</span></div>
+  <h1 class="ttl">Creator events</h1>
+  <p class="sub">Power users create events with their name on the card. More variety, less ops work.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>50+</b><span>creators onboarded and trained</span></div><div class="n"><b>₹10L</b><span>average daily GMV on creator events</span></div><div class="n"><b>Less</b><span>internal ops effort per event</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            Creators was a program that allowed power users to create events for the Probo platform. 
-            Their name appeared on the event card, giving them recognition. This diversified our 
-            event catalog while significantly reducing internal operations effort.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Create an event like a Probo creator</h2><p>Fill in the event. The review checklist runs as you type, the same kind of light quality bar we used. Illustration only.</p></div>
+  <div class="demo">
+<div class="cr">
+ <div>
+  <div class="fld"><label class="lbl" for="nm">Creator handle</label><input id="nm" type="text" value="cricketwithakshay"></div>
+  <div class="fld"><label class="lbl" for="qq">Question</label><input id="qq" type="text" value="Will Bumrah take 3+ wickets in the final"></div>
+  <div class="fld"><label class="lbl" for="cat">Category</label><select id="cat"><option>Cricket</option><option>Football</option><option>Entertainment</option><option>Crypto</option></select></div>
+  <div class="fld"><label class="lbl" for="src">Resolution source</label><input id="src" type="text" value="Official scorecard"></div>
+ </div>
+ <div>
+  <div class="card" id="card"></div>
+  <ul class="chk" id="chk"></ul>
+  <button class="btn solid sm" id="go" type="button" style="margin-top:14px">Submit for review</button>
+  <div class="st" id="st" aria-live="polite"></div>
+ </div>
+</div>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Challenge:</strong> Internal ops couldn't keep up with event demand across 
-            all categories. We needed a scalable way to diversify content without compromising quality.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The challenge</h3><p>Internal ops could not keep up with demand for events across every category. We needed a way to add variety without losing quality.</p><p>Creators let power users make events for the platform, with their name on the card. That gave them recognition and gave Probo a far wider catalogue.</p></div><div class="blk"><h3>My role</h3><ul><li>Designed creator onboarding and verification</li><li>Built the event creation tools</li><li>Created attribution, with the creator’s name on the card</li><li>Wrote quality guidelines and the review process</li><li>Ran creator relationships and feedback loops</li></ul></div></div>
+  <div><div class="blk"><h3>Key features</h3><ul><li><b>Attribution:</b> the creator’s name on every card, for recognition and accountability.</li><li><b>Creation tools:</b> a simple interface for events with proper rules.</li><li><b>Light review:</b> a short checklist keeps standards up.</li><li><b>Creator dashboard:</b> event performance and trader engagement.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Designed the creator onboarding and verification flow</li>
-            <li>Built the event creation tools for creators</li>
-            <li>Created the attribution system (name on event card)</li>
-            <li>Developed quality guidelines and review processes</li>
-            <li>Managed creator relationships and feedback loops</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Attribution drives quality</h2>
+  <p>Putting a creator’s name on the event gave them a reason to care beyond money. When your name is on it, you write a better question.</p>
+  
+</div></section>
 
-        <h2>Key Features</h2>
-        <ul>
-            <li><strong>Creator Attribution:</strong> Creator's name featured on event cards — 
-            recognition and accountability</li>
-            <li><strong>Event Creation Tools:</strong> Streamlined interface for creating 
-            prediction events with proper rules</li>
-            <li><strong>Quality Review:</strong> Lightweight review process to maintain platform 
-            standards</li>
-            <li><strong>Creator Dashboard:</strong> Stats on event performance, trader engagement</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">50+</div>
-                <div class="label">Creators Onboarded & Trained</div>
-            </div>
-            <div class="result-card">
-                <div class="number">₹10L</div>
-                <div class="label">Avg Daily GMV (Creator Events)</div>
-            </div>
-            <div class="result-card">
-                <div class="number">↓</div>
-                <div class="label">Ops Effort</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            Creators taught me the power of community-generated content. By giving users ownership 
-            (their name on events), we created intrinsic motivation beyond monetary rewards. The 
-            key insight: attribution drives quality because creators have skin in the game.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RULES=[
+ ['Answerable with Yes or No',q=>/^(will|is|does|can|are|do|has|did)\b/i.test(q)],
+ ['Has a clear time frame',q=>/\b(in the|by|before|on|tonight|today|this|next|final|match)\b/i.test(q)],
+ ['Says what counts',q=>/\d|\b(win|score|cross|above|below|take|make|top)\b/i.test(q)],
+ ['Names a resolution source',(q,s)=>s.trim().length>3]
+];
+function draw(){
+ const q=$('qq').value.trim(),n=$('nm').value.trim()||'creator',s=$('src').value;
+ $('card').innerHTML=`<div class="by"><span class="av">${esc(n.charAt(0).toUpperCase())}</span>Created by @${esc(n)} · ${esc($('cat').value)}</div><h3>${esc(q?q.replace(/\??$/,'?'):'Your question here?')}</h3><div class="pr"><span class="py">Yes ₹5</span><span class="pnn">No ₹5</span></div>`;
+ const res=RULES.map(([t,f])=>[t,f(q,s)]);
+ $('chk').innerHTML=res.map(([t,ok])=>`<li class="${ok?'ok':''}"><i>${ok?'✓':'·'}</i>${t}</li>`).join('');
+ return res.every(r=>r[1]);
+}
+['nm','qq','cat','src'].forEach(id=>$(id).addEventListener('input',()=>{$('st').textContent='';draw()}));
+$('go').addEventListener('click',()=>{const ok=draw();$('st').style.color=ok?'var(--yes)':'var(--red2)';$('st').textContent=ok?'Approved. Live with your name on it.':'Sent back with notes. Fix the unchecked items.'});
+draw();
+}
+</script>
 </body>
 </html>

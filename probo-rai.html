@@ -1,201 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>₹.Ai (Rai) - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-        .project-hero .subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
-        .project-meta {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .meta-item {
-            background: rgba(255,255,255,0.2);
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-        }
-        .project-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-        .project-content h2 {
-            font-size: 2rem;
-            margin: 3rem 0 1.5rem;
-            color: var(--primary);
-        }
-        .project-content p, .project-content li {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-        .project-content ul {
-            padding-left: 1.5rem;
-        }
-        .project-content li {
-            margin-bottom: 0.75rem;
-        }
-        .highlight-box {
-            background: var(--bg-alt);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            border-radius: 0 12px 12px 0;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .result-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-        .result-card .number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .result-card .label {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>₹.Ai (Rai) · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about a social peer-to-peer prediction product where friends turn a debate into a small contract. Visitors type a debate and see it turned into a structured event with rules, an escrow and a resolution source. Bold red and ink portfolio style.">
+<meta name="description" content="Bet with friends on anything. Type the debate, and Rai writes the rules, holds the money and settles it.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.rai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pre button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:500 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+.pre button:hover{border-color:var(--red)}
+.ev{border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--bg)}
+.ev h3{font-size:22px;margin:6px 0 12px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sides button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Space Grotesk",sans-serif;cursor:pointer;padding:6px}
+.sides button[aria-pressed=true]{border-color:var(--yes);color:var(--yes)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0}
+.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.steps div{border-top:4px solid var(--line);padding-top:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.steps div.on{border-color:var(--red);color:var(--ink)}
+.out{margin-top:14px;font-weight:600;min-height:24px}
+@media(max-width:760px){.rai{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>🎲 ₹.Ai (Rai)</h1>
-            <p class="subtitle">Social P2P Betting Platform — Bet With Friends on Anything</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2022-2023</span>
-                <span class="meta-item">Product Owner</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2022–2023</span><span>Product owner</span></div>
+  <h1 class="ttl">₹.Ai (Rai)</h1>
+  <p class="sub">Bet with friends on anything. Type the debate, and Rai writes the rules, holds the money and settles it.</p>
+  <p class="note">₹.Ai was discontinued in Q1 2024 because of legal constraints around peer-to-peer contracts.</p>
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>500+</b><span>contracts created</span></div><div class="n"><b>0</b><span>app installs needed for invited friends</span></div><div class="n"><b>Auto</b><span>AI resolution at the end of the event</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            ₹.Ai (pronounced "Rai") is a social P2P betting platform that lets you bet with friends 
-            on literally anything — no app download required for invitees. Having a debate about 
-            "Who's better: Haaland or Mbappé?" Just type it in, R.Ai creates the event with rules 
-            and timeline, holds the money, and resolves it automatically at the conclusion.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Turn a debate into a contract</h2><p>Type something you and a friend disagree on. This is a simplified recreation of the flow, not the live product.</p></div>
+  <div class="demo">
+<div class="rai">
+  <div>
+    <label class="lbl" for="q">The debate</label>
+    <input id="q" type="text" value="Haaland vs Mbappé goals this season" autocomplete="off">
+    <div class="pre" id="pre"></div>
+    <label class="lbl" for="amt" style="margin-top:18px">Stake each: <span id="amtv">₹100</span></label>
+    <input id="amt" type="range" min="10" max="1000" step="10" value="100">
+    <div class="steps" id="steps"><div class="on">1. Create</div><div>2. Invite</div><div>3. Escrow</div><div>4. Resolve</div></div>
+    <div class="row" style="margin-top:16px"><button class="btn solid sm" id="inv" type="button">Send invite link</button><button class="btn sm" id="res" type="button">Fast-forward to result</button></div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+  <div class="ev" id="ev"></div>
+</div>
+<span class="tag">Illustration of the flow. Rules and sources are generated by simple keyword matching here.</span>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Vision:</strong> Turn everyday debates and predictions among friends into 
-            real stakes. Make it frictionless — your friend doesn't need Probo installed, just a 
-            link to join and bet.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The idea</h3><p>Friends argue about sport, politics and everything else all day. Rai let them put a small stake on it in seconds: type the debate, and Rai creates the event with rules and a timeline, holds both stakes and settles it when the result is known.</p></div><div class="blk"><h3>My role</h3><ul><li>Owned the product from concept to launch</li><li>Designed the invite flow for people without Probo installed</li><li>Built AI event creation, from natural language to a structured event</li><li>Wrote rule templates and resolution logic</li><li>Managed escrow and payout flows</li></ul></div></div>
+  <div><div class="blk"><h3>What made it work</h3><ul><li><b>Web invites.</b> A friend opens a link, signs up and pays on the web. No install.</li><li><b>Natural-language events.</b> Type "Haaland vs Mbappé goals this season" and get a proper event.</li><li><b>Smart resolution.</b> Rai sets the timeline and rules and settles from real-world data.</li><li><b>Escrow and KYC.</b> Money is held safely; KYC is needed to withdraw.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Spearheaded the entire product journey from concept to launch</li>
-            <li>Designed the invite flow for non-Probo users</li>
-            <li>Built the AI-powered event creation system (natural language → structured event)</li>
-            <li>Created rule templates and resolution logic</li>
-            <li>Managed escrow and payout flows</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Friction is everything in social products</h2>
+  <p>The "no app needed" flow was the real unlock: a friend could join in seconds. AI event creation made it feel like magic. Type what you are arguing about, and it becomes something you can settle.</p>
+  
+</div></section>
 
-        <h2>Key Features</h2>
-        <ul>
-            <li><strong>Web-Based Invites:</strong> Share a link — friends redirected to web page 
-            to create account and make payment (no app install needed)</li>
-            <li><strong>Natural Language Events:</strong> Type "Haaland vs Mbappé goals this season" 
-            and R.Ai creates a structured event with rules</li>
-            <li><strong>Smart Resolution:</strong> AI sets timeline, rules, and automatically 
-            resolves based on real-world data</li>
-            <li><strong>Escrow + KYC:</strong> Money held securely; KYC required for withdrawals 
-            to ensure compliance</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">500+</div>
-                <div class="label">Contracts Created</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Social</div>
-                <div class="label">Viral Growth Loop</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Auto</div>
-                <div class="label">AI Resolution</div>
-            </div>
-        </div>
-        
-        <div class="highlight-box" style="border-left-color: #e53e3e; background: #fff5f5;">
-            <strong>Note:</strong> ₹.Ai was discontinued in Q1 2024 due to legal constraints 
-            around P2P betting regulations.
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            R.Ai taught me that reducing friction is everything in social products. The "no app 
-            required" flow was the key unlock — friends could join in seconds. The AI event 
-            creation made it feel magical: type what you're debating, and boom, it's a real bet.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2025 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const PRE=["Haaland vs Mbappé goals this season","Will it rain in Pune tomorrow?","India vs Australia runs tonight","Will Bitcoin cross $150k by June?"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$('pre').innerHTML=PRE.map(p=>`<button type="button">${p}</button>`).join('');
+$('pre').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;stage=0;pick=null;render()}});
+const METRIC={goals:'Official league stats',runs:'Official match scorecard',wickets:'Official match scorecard',points:'Official league table',rain:'Weather service record for the city',bitcoin:'Exchange price at close',price:'Exchange price at close',views:'Platform view counter'};
+const TIME=/\b(this season|tonight|today|tomorrow|this week|this weekend|this month|this year|by [a-z0-9 ]+)\??$/i;
+let stage=0,pick=null;
+function parse(t){
+ t=t.trim().replace(/\?$/,'');
+ const tm=(t.match(TIME)||[])[1]||'';
+ const body=tm?t.slice(0,t.length-tm.length).trim():t;
+ let metric=Object.keys(METRIC).find(k=>t.toLowerCase().includes(k));
+ const vs=body.split(/\s+vs\.?\s+/i);
+ if(vs.length===2){
+  let b=vs[1];const mw=b.split(' ');let m='';
+  if(mw.length>1&&/^(goals|runs|wickets|points)$/i.test(mw[mw.length-1])){m=mw.pop();b=mw.join(' ')}
+  return {q:`Who finishes ahead${m?' on '+m.toLowerCase():''}${tm?', '+tm.toLowerCase():''}: ${vs[0]} or ${b}?`,a:vs[0],b,tm,src:METRIC[metric]||'Public results, checked by Rai',rule:'A tie voids the contract and both stakes are returned.'};
+ }
+ const q=/^(will|is|does|can|do|are)\b/i.test(body)?body+'?':'Will '+body.charAt(0).toLowerCase()+body.slice(1)+'?';
+ return {q:tm&&!q.toLowerCase().includes(tm.toLowerCase())?q.replace(/\?$/,' '+tm+'?'):q,a:'Yes',b:'No',tm,src:METRIC[metric]||'Public news reports, checked by Rai',rule:'If the source is unavailable at close, the contract is voided and refunded.'};
+}
+function render(){
+ const p=parse($('q').value||'Will it rain tomorrow?');const amt=+$('amt').value;
+ $('amtv').textContent='₹'+amt;
+ $('ev').innerHTML=`<span class="chip">Rai event</span><h3>${esc(p.q)}</h3>
+ <div class="sides"><button type="button" data-s="a" aria-pressed="${pick==='a'}">${esc(p.a)}</button><button type="button" data-s="b" aria-pressed="${pick==='b'}">${esc(p.b)}</button></div>
+ <dl class="dl"><dt>Closes</dt><dd>${esc(p.tm?p.tm.charAt(0).toUpperCase()+p.tm.slice(1):'In 24 hours')}</dd><dt>Source</dt><dd>${esc(p.src)}</dd><dt>Rule</dt><dd>${esc(p.rule)}</dd><dt>Escrow</dt><dd>₹${stage>=2?amt*2:amt} held${stage>=2?' (both sides)':' (your side)'}</dd><dt>Payout</dt><dd>Winner takes ₹${amt*2}</dd></dl>`;
+ [...$('steps').children].forEach((d,i)=>d.classList.toggle('on',i<=stage));
+}
+$('ev').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){pick=b.dataset.s;render()}});
+$('q').addEventListener('input',()=>{stage=0;$('out').textContent='';render()});
+$('amt').addEventListener('input',render);
+$('inv').addEventListener('click',()=>{if(!pick){$('out').textContent='Pick your side first.';return}stage=2;$('out').textContent='Link sent. Your friend opened it on the web, signed up and matched your stake. No app needed.';render()});
+$('res').addEventListener('click',()=>{if(stage<2){$('out').textContent='Invite your friend first so both stakes are in escrow.';return}stage=3;const p=parse($('q').value);const w=Math.random()<.5?'a':'b';const amt=+$('amt').value;$('out').innerHTML=`Resolved from ${esc(p.src.toLowerCase())}: <b>${esc(w==='a'?p.a:p.b)}</b>. ${w===pick?'You win ₹'+amt*2+'.':'Your friend wins ₹'+amt*2+'.'}`;render()});
+render();
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash-trading detection · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about market integrity at a Yes/No prediction market: a resolution framework and wash-trading detection using FIFO trade matching. Visitors run a matcher over a sample trade log and see which accounts get flagged as contest farmers. Bold red and ink portfolio style.">
+<meta name="description" content="Trading contests attract farmers who trade with themselves for volume. Matching every trade, first in first out, shows who they are.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.yi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,3vw,36px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.fl td{background:color-mix(in srgb,var(--red) 12%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 8%,transparent)}
+.side .big{font-size:clamp(34px,4vw,52px)}
+.side small{display:block;font-size:13px;color:var(--mute);margin-top:12px}
+.why{font-size:14px;margin-top:12px;min-height:60px}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
+
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Yeno Markets</span><span>2026</span><span>Growth product manager</span></div>
+  <h1 class="ttl">Wash-trading detection</h1>
+  <p class="sub">Trading contests attract farmers who trade with themselves for volume. Matching every trade, first in first out, shows who they are.</p>
+  
+</div></header>
+
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>95%</b><span>of farming accounts’ contest volume flagged, at best</span></div><div class="n"><b>24</b><span>beta markets launched under the resolution framework</span></div><div class="n"><b>Row-level</b><span>FIFO matching of every trade</span></div></div></section>
+
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Catch the farmers</h2><p>Each row is a trade in a contest. The matcher pairs buys and sells first in, first out, and flags round trips between linked accounts. Sample log.</p></div>
+  <div class="demo">
+<div class="yi">
+ <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Account</th><th>Side</th><th class="r">Qty</th><th class="r">Price</th><th>Match</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="side">
+  <label class="lbl" for="win">Round trip within <span id="wv"></span> min</label>
+  <input id="win" type="range" min="1" max="30" value="10">
+  <small>Contest volume flagged</small><div class="big no" id="pct">–</div>
+  <small>Accounts flagged</small><div id="acc" style="font-weight:600">–</div>
+  <div class="row" style="margin-top:14px"><button class="btn solid sm" id="run" type="button">Run matcher</button></div>
+  <div class="why" id="why" aria-live="polite"></div>
+ </div>
+</div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>Resolution framework</h3><p>Before growth, a market needs rules people trust. I designed how Yeno markets settle: which sources count as truth, when a market is voided, and how disputes are raised and decided. We launched 24 beta markets on it.</p></div><div class="blk"><h3>Wash-trading detection</h3><p>Volume contests drew accounts that traded against themselves to climb the leaderboard. I built detection that matches every trade row by row, first in first out, and flags round trips between linked accounts. It caught up to 95% of farming accounts’ contest volume.</p></div></div>
+  <div><div class="blk"><h3>Also at Yeno</h3><ul><li>Specced market automation: crypto Up/Down templates and a live-event rule engine for sports</li><li>Wrote analytics and attribution specs (24 core events, a 9-step funnel) and a weekly leadership report</li><li>Ran pre-launch Meta ads in South Africa at 3.27% CTR and cut CPM 26% on the rerun</li><li>Ran paid acquisition across Nigeria, South Africa, Bangladesh and Mexico</li><li>Built the creator program: pitched 47+ streamers, closed trial streams at $100–$125</li></ul></div></div>
+</div></section>
+
+<section class="band learn"><div class="wrap">
+  <h2>Incentives get gamed. Plan for it.</h2>
+  <p>Any reward tied to volume will be farmed. The fix is not to drop contests but to measure real risk-taking, trade by trade, so rewards go to people who actually use the product.</p>
+  
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
+
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=[['10:00','w_71','Buy',500,.52],['10:01','w_88','Sell',500,.52],['10:03','r_12','Buy',40,.48],['10:04','w_88','Buy',500,.53],['10:05','w_71','Sell',500,.53],['10:09','r_30','Sell',25,.47],['10:12','w_71','Buy',800,.50],['10:14','w_88','Sell',800,.50],['10:21','r_12','Sell',40,.55],['10:26','w_88','Buy',800,.51],['10:31','w_71','Sell',800,.51],['10:40','r_44','Buy',60,.60]];
+const LINK={w_71:'w_88',w_88:'w_71'};let ran=false;
+const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m};
+function match(win){
+ const flag=new Set(),pairs={};const open={};
+ T.forEach((t,i)=>{const [tm,a,s,q,p]=t;const other=LINK[a];
+  // FIFO: look for the oldest open opposite-side trade by a linked account at the same price within the window
+  const key=other?other:null;
+  if(key&&open[key]){const j=open[key].findIndex(k=>T[k][2]!==s&&T[k][3]===q&&Math.abs(T[k][4]-p)<.015&&mins(tm)-mins(T[k][0])<=win);
+   if(j>-1){const k=open[key].splice(j,1)[0];flag.add(i);flag.add(k);pairs[i]=k;pairs[k]=i;return}}
+  (open[a]=open[a]||[]).push(i)});
+ return{flag,pairs};
+}
+function draw(){
+ const win=+$('win').value;$('wv').textContent=win;const {flag,pairs}=match(win);
+ $('tb').innerHTML=T.map(([tm,a,s,q,p],i)=>`<tr class="${ran?(flag.has(i)?'fl':'ok'):''}"><td data-l="Time">${tm}</td><td data-l="Account">${a}</td><td data-l="Side">${s}</td><td class="r" data-l="Qty">${q}</td><td class="r" data-l="Price">${p.toFixed(2)}</td><td data-l="Match">${ran&&flag.has(i)?'↔ '+T[pairs[i]][0]:''}</td></tr>`).join('');
+ if(!ran)return;
+ const tot=T.reduce((s,t)=>s+t[3]*t[4],0),fv=[...flag].reduce((s,i)=>s+T[i][3]*T[i][4],0);
+ $('pct').textContent=Math.round(fv/tot*100)+'%';
+ const acc=[...new Set([...flag].map(i=>T[i][1]))];$('acc').textContent=acc.length?acc.join(', '):'None';
+ $('why').textContent=acc.length?'Linked wallets trading the same size back and forth at the same price. Volume goes up, risk stays at zero.':'Window too tight to pair the round trips. Widen it.';
+}
+$('run').addEventListener('click',()=>{ran=true;draw()});
+$('win').addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>

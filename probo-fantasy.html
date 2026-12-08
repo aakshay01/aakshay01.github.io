@@ -1,129 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fantasy Arena - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .project-hero .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
-        .project-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .meta-item { background: rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; border-radius: 30px; }
-        .project-content { max-width: 900px; margin: 0 auto; padding: 4rem 5%; }
-        .project-content h2 { font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
-        .project-content p, .project-content li { font-size: 1.125rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem; }
-        .project-content ul { padding-left: 1.5rem; }
-        .project-content li { margin-bottom: 0.75rem; }
-        .highlight-box { background: var(--bg-alt); border-left: 4px solid #f093fb; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 500; margin-bottom: 2rem; }
-        .back-link:hover { text-decoration: underline; }
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .result-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-        .result-card .number { font-size: 2.5rem; font-weight: 700; color: #f093fb; }
-        .result-card .label { font-size: 0.9rem; color: var(--text-light); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Arena · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about a multi-question prediction pool with 3x and 2x multipliers. Visitors play a sample pool: answer four questions, place multipliers, simulate the match and see their score on a leaderboard. Bold red and ink portfolio style.">
+<meta name="description" content="Answer several questions about one match, put 3x and 2x on your strongest picks and compete for a pooled prize.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.fa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,3vw,36px)}
+.qs{display:grid;gap:10px}
+.qq{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.qq.right{border-color:var(--yes)}.qq.wrong{border-color:var(--red)}
+.qt{display:flex;justify-content:space-between;gap:10px;align-items:start;font-weight:600}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ops button,.mx button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.ops button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mx{display:flex;gap:6px;flex:none}
+.mx button{min-height:34px;min-width:44px;font-size:13px}
+.mx button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.ans{font-size:13px;margin-top:8px;color:var(--mute);min-height:18px}
+.lb{border:2px solid var(--ink);border-radius:16px;padding:16px}
+.lb h3{margin-bottom:10px}
+.lr{display:grid;grid-template-columns:24px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.lr.me{font-weight:700;color:var(--red2)}
+.lr b{font-variant-numeric:tabular-nums}
+.sc{font:700 44px/1 "Space Grotesk",sans-serif;margin:6px 0 14px}
+@media(max-width:820px){.fa{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>🏆 Fantasy Arena</h1>
-            <p class="subtitle">Multi-Question Prediction Pools with Multipliers</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2023</span>
-                <span class="meta-item">Product Owner</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2023</span><span>Product owner</span></div>
+  <h1 class="ttl">Fantasy Arena</h1>
+  <p class="sub">Answer several questions about one match, put 3x and 2x on your strongest picks and compete for a pooled prize.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>3x · 2x</b><span>multipliers on your highest-conviction picks</span></div><div class="n"><b>Pooled</b><span>prize shared by score</span></div><div class="n"><b>Higher</b><span>skill ceiling than a single Yes/No</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            Fantasy Arena was a new prediction format where users answer multiple questions 
-            (like a poll) with money pooled together. Instead of binary yes/no, users predict 
-            across 3-4 questions and assign multipliers (3x, 2x) to boost their points on 
-            high-confidence picks.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Play a pool</h2><p>Pick an answer for each question, put your 3x and 2x on two of them, then play the match. Sample match and players.</p></div>
+  <div class="demo">
+<div class="fa">
+ <div class="qs" id="qs"></div>
+ <div>
+  <div class="lb"><h3>India vs Australia</h3><div style="font-size:14px;color:var(--mute)">Your score</div><div class="sc" id="sc">0</div><div id="lb"></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn solid sm" id="play" type="button">Play the match</button><button class="btn sm" id="reset" type="button">Reset</button></div>
+  <div class="ans" id="hint" aria-live="polite" style="font-size:14px;margin-top:10px">10 points per correct answer, times your multiplier.</div>
+ </div>
+</div>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Format:</strong> Answer 3 out of 4 (or 3/3) questions correctly, assign 
-            your 3x and 2x multipliers strategically, and compete for the pooled prize.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The format</h3><p>Instead of one Yes/No trade, users answered three or four questions about the same match. Everyone’s entry went into a pool. Users put a 3x multiplier on their strongest pick and 2x on the next, so research and conviction paid off.</p></div><div class="blk"><h3>My role</h3><ul><li>Designed the multi-question pool mechanics</li><li>Built the multiplier system</li><li>Created scoring and leaderboard logic</li><li>Defined prize distribution rules</li><li>Iterated on user feedback and engagement data</li></ul></div></div>
+  <div><div class="blk"><h3>How it worked</h3><ul><li><b>Bundled questions:</b> three or four around one theme, like a single match.</li><li><b>Multipliers:</b> 3x on your strongest conviction, 2x on the next.</li><li><b>Pooled prize:</b> entry fees pooled and paid out by score.</li><li><b>Depth:</b> more skill than a single binary trade, still simple to start.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Designed the multi-question pool mechanics</li>
-            <li>Built the multiplier assignment system (3x, 2x)</li>
-            <li>Created the scoring and leaderboard logic</li>
-            <li>Defined prize distribution rules</li>
-            <li>Iterated based on user feedback and engagement data</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Strategy for power users, simplicity for everyone</h2>
+  <p>Multipliers gave power users something to think about, while "just answer the questions" kept it easy for new users. The shared pool made it feel like a competition with friends, not a solo trade.</p>
+  
+</div></section>
 
-        <h2>How It Worked</h2>
-        <ul>
-            <li><strong>Multiple Questions:</strong> 3-4 prediction questions bundled together 
-            around a theme (e.g., a cricket match)</li>
-            <li><strong>Multipliers:</strong> Assign 3x to your strongest conviction, 2x to 
-            your second — amplify your points strategically</li>
-            <li><strong>Pool Prize:</strong> All entry fees pooled, distributed based on 
-            correct predictions and multiplier usage</li>
-            <li><strong>Engagement:</strong> Higher skill ceiling than binary predictions — 
-            rewarded research and conviction</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">3x/2x</div>
-                <div class="label">Multiplier System</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Pool</div>
-                <div class="label">Prize Structure</div>
-            </div>
-            <div class="result-card">
-                <div class="number">↑</div>
-                <div class="label">Engagement</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            Fantasy Arena taught me that adding strategic depth (multipliers) increases engagement 
-            for power users while the simple "answer questions" format kept it accessible. The 
-            pooled prize created excitement and community competition beyond individual trades.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const Q=[['Who wins the toss?',['India','Australia']],['Total sixes in the match',['Over 12.5','Under 12.5']],['Top scorer for India',['Gill','Kohli']],['Does the match finish before the 19th over of the chase?',['Yes','No']]];
+let pick=[null,null,null,null],mult=[1,1,1,1],res=null;
+const OTH=[['Riya',[0,1,0,1],[3,1,2,1]],['Kabir',[1,0,1,1],[1,3,1,2]],['Sam',[0,0,1,0],[2,1,3,1]],['Aditi',[1,1,0,0],[1,2,1,3]]];
+const score=(p,m)=>res?p.reduce((s,a,i)=>s+(a===res[i]?10*m[i]:0),0):0;
+function draw(){
+ $('qs').innerHTML=Q.map(([q,o],i)=>`<div class="qq ${res?(pick[i]===res[i]?'right':'wrong'):''}"><div class="qt"><span>${q}</span><div class="mx">${[3,2].map(m=>`<button type="button" data-i="${i}" data-m="${m}" aria-pressed="${mult[i]===m}">${m}x</button>`).join('')}</div></div><div class="ops">${o.map((t,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${pick[i]===k}">${t}</button>`).join('')}</div><div class="ans">${res?'Result: '+o[res[i]]+(pick[i]===res[i]?` · +${10*mult[i]}`:' · 0'):''}</div></div>`).join('');
+ const me=score(pick,mult);$('sc').textContent=me;
+ const rows=[...OTH.map(([n,p,m])=>[n,score(p,m)]),['You',me]].sort((a,b)=>b[1]-a[1]);
+ $('lb').innerHTML=rows.map(([n,s],i)=>`<div class="lr ${n==='You'?'me':''}"><span>${i+1}</span><span>${n}</span><b>${res?s:'–'}</b></div>`).join('');
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||res)return;const i=+b.dataset.i;
+ if(b.dataset.k!==undefined)pick[i]=+b.dataset.k;
+ else{const m=+b.dataset.m;if(mult[i]===m)mult[i]=1;else{mult=mult.map(x=>x===m?1:x);mult[i]=m}}
+ draw()});
+$('play').addEventListener('click',()=>{if(pick.includes(null)){$('hint').textContent='Answer all four questions first.';return}if(!mult.includes(3)||!mult.includes(2)){$('hint').textContent='Place both your 3x and 2x.';return}res=Q.map(()=>Math.random()<.5?0:1);$('hint').textContent='Match over. Prize pool is shared by rank.';draw()});
+$('reset').addEventListener('click',()=>{pick=[null,null,null,null];mult=[1,1,1,1];res=null;$('hint').textContent='10 points per correct answer, times your multiplier.';draw()});
+draw();
+}
+</script>
 </body>
 </html>

@@ -1,130 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SKU Optimization - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .project-hero .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
-        .project-meta { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .meta-item { background: rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; border-radius: 30px; }
-        .project-content { max-width: 900px; margin: 0 auto; padding: 4rem 5%; }
-        .project-content h2 { font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary); }
-        .project-content p, .project-content li { font-size: 1.125rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem; }
-        .project-content ul { padding-left: 1.5rem; }
-        .project-content li { margin-bottom: 0.75rem; }
-        .highlight-box { background: var(--bg-alt); border-left: 4px solid #fa709a; padding: 1.5rem 2rem; margin: 2rem 0; border-radius: 0 12px 12px 0; }
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--primary); font-weight: 500; margin-bottom: 2rem; }
-        .back-link:hover { text-decoration: underline; }
-        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .result-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-        .result-card .number { font-size: 2.5rem; font-weight: 700; color: #fa709a; }
-        .result-card .label { font-size: 0.9rem; color: var(--text-light); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity consolidation · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about event SKU strategy: expanding questions where demand is high and consolidating liquidity into hero questions where it is thin. Visitors move a slider for the number of questions per match and see matched volume change in a toy model. Bold red and ink portfolio style.">
+<meta name="description" content="More questions where demand is deep, one hero question where it is thin. Spread liquidity too wide and nobody gets filled.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.gw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px)}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.br .tr{height:26px;background:var(--alt);border-radius:6px;overflow:hidden;position:relative}
+.br .fl{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:6px;transition:width .3s}
+.br .mt{position:absolute;inset:0 auto 0 0;background:var(--yes);opacity:.85;border-radius:6px;transition:width .3s}
+.br b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.kpi small{display:block;font-size:13px;color:var(--mute)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.verdict{font-weight:600;min-height:48px}
+@media(max-width:820px){.gw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4em}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>📈 SKU Optimization</h1>
-            <p class="subtitle">Multi-League Expansion & Liquidity Consolidation</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2021-2025</span>
-                <span class="meta-item">Product Strategy</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2021–2025</span><span>Product strategy</span></div>
+  <h1 class="ttl">Liquidity consolidation</h1>
+  <p class="sub">More questions where demand is deep, one hero question where it is thin. Spread liquidity too wide and nobody gets filled.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>~5%</b><span>higher match rate after consolidating liquidity</span></div><div class="n"><b>Hero</b><span>one main question per match for thin sports</span></div><div class="n"><b>Multi-league</b><span>coverage scaled where cricket demand was proven</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            SKU Optimization was about strategically expanding event coverage while consolidating 
-            liquidity where it mattered. For Cricket, we pushed multiple league questions and 
-            optimized based on traction. For categories like Football and Basketball, we 
-            consolidated liquidity into "hero questions" to ensure deep markets.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>How many questions should one match get?</h2><p>Same liquidity, split across more or fewer questions. A toy model to show the trade-off, not Probo data.</p></div>
+  <div class="demo">
+<div class="gw">
+ <div>
+  <div class="seg" id="cat" style="margin-bottom:18px"><button type="button" data-c="cricket" aria-pressed="false">Cricket</button><button type="button" data-c="football" aria-pressed="true">Football</button></div>
+  <label class="lbl" for="n">Questions per match: <span id="nv"></span></label>
+  <input id="n" type="range" min="1" max="8" value="5">
+  <div class="kpi"><div><small>Matched, vs the best setting</small><span class="big" id="mv"></span></div><div><small>Orders left unfilled</small><span class="big no" id="uf"></span></div></div>
+  <p class="verdict" id="vd"></p>
+ </div>
+ <div>
+  <div class="bars" id="bars"></div>
+  <div class="lg"><span><i style="background:var(--ink)"></i>Liquidity on the question</span><span><i style="background:var(--yes)"></i>Orders matched</span></div>
+ </div>
+</div>
+<span class="tag">Model: fixed market-maker liquidity split evenly; extra questions bring some new demand, but each gets a thinner book.</span>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Strategy:</strong> Expand breadth in high-demand categories (Cricket), 
-            consolidate depth in emerging categories (Football, Basketball) — maximize liquidity 
-            utilization across the platform.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The strategy</h3><p>Expand breadth where demand is proven and consolidate depth where it is not. For cricket we pushed more leagues and question types and kept what traded. For football and basketball we picked one hero question per match and put the liquidity there.</p></div><div class="blk"><h3>My role</h3><ul><li>Analysed traction across leagues and question types</li><li>Set the cricket expansion strategy (IPL, international, domestic)</li><li>Chose hero questions for liquidity consolidation</li><li>Built feedback loops on volume and spread</li><li>Set event creation priorities with ops</li></ul></div></div>
+  <div><div class="blk"><h3>Approach</h3><ul><li><b>Cricket expansion:</b> many leagues and question types; scale what works.</li><li><b>Hero questions:</b> the single best question per football or basketball match.</li><li><b>Data-led:</b> tuned on volume, spread and engagement.</li><li><b>Seasonal:</b> ramp up and down with league calendars.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Analyzed traction data across leagues and question types</li>
-            <li>Defined SKU expansion strategy for Cricket (IPL, international, domestic leagues)</li>
-            <li>Identified hero questions for liquidity consolidation</li>
-            <li>Built feedback loops to optimize based on trading volume</li>
-            <li>Coordinated with ops on event creation priorities</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>More is not always better</h2>
+  <p>Spreading liquidity thin across many questions hurts everyone: traders wait, orders go unfilled and they leave. One deep hero question beat five shallow ones in newer sports. What worked in the IPL did not work in La Liga.</p>
+  
+</div></section>
 
-        <h2>Approach</h2>
-        <ul>
-            <li><strong>Cricket Expansion:</strong> Multiple leagues, multiple question types — 
-            chase the traction, scale what works</li>
-            <li><strong>Hero Questions:</strong> For Football/Basketball, identify the single 
-            best question per match and consolidate all liquidity there</li>
-            <li><strong>Data-Driven:</strong> Continuous optimization based on volume, spread, 
-            and user engagement metrics</li>
-            <li><strong>Seasonal Adjustments:</strong> Ramp up/down based on league calendars</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">+5%</div>
-                <div class="label">Match Rate (Liquidity Consolidation)</div>
-            </div>
-            <div class="result-card">
-                <div class="number">↑</div>
-                <div class="label">Liquidity Depth</div>
-            </div>
-            <div class="result-card">
-                <div class="number">Multi</div>
-                <div class="label">League Coverage</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            SKU optimization taught me that more isn't always better. Spreading liquidity thin 
-            across many questions hurts everyone. The hero question strategy for emerging 
-            categories created better trading experiences than fragmented markets. Data-driven 
-            iteration was key — what worked in IPL didn't work in La Liga.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const QS={cricket:['Match winner','Top batter','Total sixes','Toss','First-innings score','Player of the match','Powerplay runs','Fifty in the match'],football:['Match winner','Both teams score','Over 2.5 goals','First scorer','Clean sheet','Red card','Corners over 9.5','Half-time leader']};
+const D={cricket:200,football:25},L=100,C=1500;
+let cat='football';
+function sim(c,n){const tot=D[c]*Math.pow(n,.3),per=tot/n,dep=L/n,fill=1-Math.exp(-dep*per/C);return{tot,per,dep,fill,m:per*fill*n}}
+function draw(){
+ const n=+$('n').value;$('nv').textContent=n;
+ const s=sim(cat,n);let best=1,bv=0;for(let k=1;k<=8;k++){const v=sim(cat,k).m;if(v>bv){bv=v;best=k}}
+ const maxM=bv;
+ $('mv').textContent=Math.round(s.m/maxM*100)+'%';
+ $('uf').textContent=Math.round((1-s.fill)*100)+'%';
+ $('bars').innerHTML=QS[cat].slice(0,n).map((q,i)=>`<div class="br"><span>${q}</span><div class="tr"><div class="fl" style="width:${s.dep}%"></div><div class="mt" style="width:${s.dep*s.fill}%"></div></div><b>${Math.round(s.fill*100)}% fill</b></div>`).join('');
+ $('vd').textContent=n===best?`Best setting for ${cat}: ${best} question${best>1?'s':''}.`:(n>best?`Too thin. For ${cat}, ${best} question${best>1?'s':''} matches more orders.`:`Room to expand. ${cat[0].toUpperCase()+cat.slice(1)} demand can support ${best}.`);
+}
+$('cat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('cat').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cat=b.dataset.c;draw()});
+$('n').addEventListener('input',draw);draw();
+}
+</script>
 </body>
 </html>

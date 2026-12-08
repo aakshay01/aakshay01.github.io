@@ -1,344 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenClaw AI Assistant - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #232526 0%, #414345 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-        .project-hero .subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
-        .project-meta {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .meta-item {
-            background: rgba(255,255,255,0.2);
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-        }
-        .project-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-        .project-content h2 {
-            font-size: 2rem;
-            margin: 2.5rem 0 1rem;
-            color: var(--primary);
-        }
-        .project-content h2:first-of-type {
-            margin-top: 0;
-        }
-        .project-content p, .project-content li {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-        .project-content ul {
-            padding-left: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .project-content li {
-            margin-bottom: 0.5rem;
-        }
-        .highlight-box {
-            background: var(--bg-alt);
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem 2rem;
-            margin: 1.5rem 0;
-            border-radius: 0 12px 12px 0;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        .result-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-        .result-card .number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .result-card .label {
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
-        .arch-flow {
-            background: var(--bg-alt);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin: 1.5rem 0;
-        }
-        .arch-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-        .arch-row:last-child {
-            margin-bottom: 0;
-        }
-        .arch-label {
-            font-weight: 600;
-            min-width: 100px;
-            color: var(--text);
-        }
-        .arch-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .arch-item {
-            background: white;
-            padding: 0.3rem 0.7rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-        .cap-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        .cap-item {
-            background: var(--bg-alt);
-            padding: 1rem;
-            border-radius: 8px;
-        }
-        .cap-item strong {
-            display: block;
-            margin-bottom: 0.3rem;
-        }
-        .cap-item p {
-            font-size: 0.9rem;
-            margin: 0;
-            line-height: 1.5;
-        }
-        .use-case {
-            background: var(--bg-alt);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--primary);
-        }
-        .use-case h4 {
-            margin-bottom: 0.3rem;
-        }
-        .use-case p {
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        .tech-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 1rem 0;
-            padding: 0;
-            list-style: none;
-        }
-        .tech-list li {
-            background: var(--text);
-            color: white;
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            margin: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenClaw assistant · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about a personal agentic AI assistant with memory, tools and messaging across WhatsApp, Telegram and Signal. Visitors pick a request and watch it travel through the architecture: input, memory, tools and model. Bold red and ink portfolio style.">
+<meta name="description" content="A personal AI that remembers, acts across my messaging apps and knows when to ask before it does something.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col h3{font-size:16px;color:var(--mute);margin-bottom:8px}
+.nd{display:block;width:100%;text-align:left;margin-bottom:8px;min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.nd.on{border-color:var(--red);background:var(--red);color:#fff}
+.nd.sel{border-color:var(--ink)}
+.uc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.info{margin-top:14px;padding:14px 16px;border-left:3px solid var(--red);background:var(--bg);min-height:56px;font-size:15px}
+.trace{font-size:14px;color:var(--mute);margin-top:8px;min-height:22px}
+@media(max-width:760px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>🦾 OpenClaw Assistant</h1>
-            <p class="subtitle">Personal Agentic AI with Memory, Multi-Platform Messaging & Autonomous Execution</p>
-            <div class="project-meta">
-                <span class="meta-item">Personal Project</span>
-                <span class="meta-item">2026</span>
-                <span class="meta-item">Builder & User</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Personal project</span><span>2026</span><span>Builder and user</span></div>
+  <h1 class="ttl">OpenClaw assistant</h1>
+  <p class="sub">A personal AI that remembers, acts across my messaging apps and knows when to ask before it does something.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html#work-ai" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>4</b><span>messaging surfaces: WhatsApp, Telegram, Signal, web</span></div><div class="n"><b>3</b><span>models, with a local fallback</span></div><div class="n"><b>Daily</b><span>memory logs plus long-term memory</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            An autonomous AI assistant that goes beyond single-turn chat. It maintains persistent memory, 
-            executes multi-step tasks, integrates with messaging platforms (WhatsApp, Telegram, Signal), 
-            and knows when to act vs. when to ask.
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Follow a request through the system</h2><p>Pick a real use case and watch which parts light up. Click any block to see what it does.</p></div>
+  <div class="demo">
+<div class="uc" id="uc">
+ <button class="btn sm" type="button" data-u="0">Research help on WhatsApp</button>
+ <button class="btn sm" type="button" data-u="1">Edit my portfolio</button>
+ <button class="btn sm" type="button" data-u="2">Fix its own config</button>
+</div>
+<div class="arch" id="arch"></div>
+<div class="trace" id="trace" aria-live="polite"></div>
+<div class="info" id="info">Pick a use case above, or click any block.</div>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Vision:</strong> An AI that actually helps—not just answers questions, but 
-            remembers context, executes tasks, and fits into real workflows across platforms.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>Why I built it</h3><p>Single-turn chat forgets everything. I wanted an assistant that remembers context, runs multi-step tasks, lives in the apps I already use and knows when to act and when to ask.</p></div><div class="blk"><h3>Key capabilities</h3><ul><li><b>Persistent memory</b> through MEMORY.md and daily logs</li><li><b>Tool use:</b> shell, files, web search, browser, APIs</li><li><b>Multi-platform:</b> one assistant across WhatsApp, Telegram, Signal and web</li><li><b>Proactive:</b> heartbeats, cron jobs, background sub-agents</li><li><b>Human in the loop:</b> asks before external actions</li></ul></div></div>
+  <div><div class="blk"><h3>Stack</h3><ul><li>OpenClaw gateway on Node.js</li><li>Claude API (Sonnet, Opus) with Ollama as fallback</li><li>AGENTS.md, MEMORY.md and SOUL.md for behaviour and memory</li></ul></div><div class="blk"><h3>What’s next</h3><ul><li>Voice for hands-free use</li><li>Calendar, email and home automation</li><li>Multi-agent workflows for research</li><li>Semantic search over memory</li></ul></div></div>
+</div></section>
 
-        <h2>Architecture</h2>
-        <div class="arch-flow">
-            <div class="arch-row">
-                <span class="arch-label">📥 Inputs</span>
-                <div class="arch-items">
-                    <span class="arch-item">WhatsApp</span>
-                    <span class="arch-item">Telegram</span>
-                    <span class="arch-item">Signal</span>
-                    <span class="arch-item">Web</span>
-                </div>
-            </div>
-            <div class="arch-row">
-                <span class="arch-label">🧠 Core</span>
-                <div class="arch-items">
-                    <span class="arch-item">Session Mgmt</span>
-                    <span class="arch-item">Memory System</span>
-                    <span class="arch-item">Tool Orchestration</span>
-                    <span class="arch-item">Cron Jobs</span>
-                </div>
-            </div>
-            <div class="arch-row">
-                <span class="arch-label">🛠️ Tools</span>
-                <div class="arch-items">
-                    <span class="arch-item">File System</span>
-                    <span class="arch-item">Web Search</span>
-                    <span class="arch-item">Browser</span>
-                    <span class="arch-item">Shell/Code</span>
-                    <span class="arch-item">APIs</span>
-                </div>
-            </div>
-            <div class="arch-row">
-                <span class="arch-label">🤖 Models</span>
-                <div class="arch-items">
-                    <span class="arch-item">Claude Sonnet</span>
-                    <span class="arch-item">Claude Opus</span>
-                    <span class="arch-item">Ollama (fallback)</span>
-                </div>
-            </div>
-        </div>
+<section class="band learn"><div class="wrap">
+  <h2>Boundaries build trust</h2>
+  <p>Clear rules, like asking before sending an email, are what let it act on its own the rest of the time. Separating long-term memory from daily logs kept knowledge organised, and a local model kept it running when the cloud did not.</p>
+  
+</div></section>
 
-        <h2>Key Capabilities</h2>
-        <div class="cap-grid">
-            <div class="cap-item">
-                <strong>🧠 Persistent Memory</strong>
-                <p>Maintains context via MEMORY.md and daily logs across sessions</p>
-            </div>
-            <div class="cap-item">
-                <strong>🔧 Tool Execution</strong>
-                <p>Shell commands, file ops, web search, browser control, APIs</p>
-            </div>
-            <div class="cap-item">
-                <strong>📱 Multi-Platform</strong>
-                <p>Unified responses across WhatsApp, Telegram, Signal, Web</p>
-            </div>
-            <div class="cap-item">
-                <strong>⏰ Proactive Tasks</strong>
-                <p>Scheduled heartbeats, cron jobs, autonomous task completion</p>
-            </div>
-            <div class="cap-item">
-                <strong>🔄 Sub-Agents</strong>
-                <p>Spawns background agents for complex parallel tasks</p>
-            </div>
-            <div class="cap-item">
-                <strong>👤 Human-in-Loop</strong>
-                <p>Asks permission for external actions, knows limits</p>
-            </div>
-        </div>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Real Use Cases</h2>
-        <div class="use-case">
-            <h4>📊 Research Assistance</h4>
-            <p>Generated datasets, ran chi-square tests, created multi-sheet Excel reports for a thesis researcher—all via WhatsApp conversation.</p>
-        </div>
-        <div class="use-case">
-            <h4>💻 Portfolio Development</h4>
-            <p>Built this portfolio iteratively: added analytics, case studies, navigation—through conversational prompts.</p>
-        </div>
-        <div class="use-case">
-            <h4>🔧 Self-Configuration</h4>
-            <p>Patched its own config to fix context limits, manages cron jobs, auto-restarts on changes.</p>
-        </div>
-
-        <h2>Tech Stack</h2>
-        <ul class="tech-list">
-            <li>AGENTS.md</li>
-            <li>MEMORY.md</li>
-            <li>SOUL.md</li>
-            <li>OpenClaw Gateway</li>
-            <li>Claude API</li>
-            <li>Ollama</li>
-            <li>Node.js</li>
-        </ul>
-
-        <h2>Learnings</h2>
-        <ul>
-            <li><strong>Memory hierarchy matters</strong> — separating long-term (MEMORY.md) from daily logs creates natural knowledge organization</li>
-            <li><strong>Boundaries build trust</strong> — clear rules about external actions (ask before emailing) enable confident autonomous operation</li>
-            <li><strong>Multi-model fallbacks</strong> — local LLMs ensure system stays operational when cloud APIs fail</li>
-        </ul>
-
-        <h2>What's Next</h2>
-        <ul>
-            <li>Voice integration for hands-free interaction</li>
-            <li>More tool integrations (calendar, email, home automation)</li>
-            <li>Multi-agent workflows for complex research</li>
-            <li>Semantic search for better memory retrieval</li>
-        </ul>
-
-        <a href="index.html#work-ai" class="back-link" style="margin-top: 2rem;">← Back to Portfolio</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const COLS=[['Inputs',['WhatsApp','Telegram','Signal','Web']],['Core',['Sessions','Memory','Tool orchestration','Cron jobs']],['Tools',['File system','Web search','Browser','Shell and code','APIs']],['Models',['Claude Sonnet','Claude Opus','Ollama fallback']]];
+const INFO={'WhatsApp':'Most requests arrive here, as plain chat messages.','Telegram':'Same assistant, same memory, different app.','Signal':'Same assistant, same memory, different app.','Web':'A browser interface for longer sessions.','Sessions':'Keeps each conversation separate while sharing memory.','Memory':'MEMORY.md for long-term facts, plus daily logs for what happened today.','Tool orchestration':'Decides which tools to call and in what order, and asks before external actions.','Cron jobs':'Scheduled heartbeats and tasks it runs without being asked.','File system':'Reads and writes files in its workspace.','Web search':'Looks things up when memory is not enough.','Browser':'Operates web pages for tasks search cannot do.','Shell and code':'Runs scripts, for example statistics or file conversion.','APIs':'Talks to services directly.','Claude Sonnet':'Default model for everyday tasks.','Claude Opus':'For heavier reasoning.','Ollama fallback':'Local model that keeps it running when cloud APIs fail.'};
+const UC=[['Thesis research','WhatsApp','Sessions','Memory','Tool orchestration','Shell and code','File system','Claude Opus','Generated datasets, ran chi-square tests and built multi-sheet Excel reports for a thesis researcher, all over WhatsApp.'],
+ ['Portfolio','Telegram','Memory','Tool orchestration','File system','Browser','Claude Sonnet','Built my earlier portfolio step by step: analytics, case studies and navigation, through conversation.'],
+ ['Self-config','Cron jobs','Memory','Tool orchestration','Shell and code','File system','Ollama fallback','Patched its own config to fix context limits, manages its cron jobs and restarts itself after changes.']];
+let on=new Set(),sel=null,timer=null;
+function draw(){$('arch').innerHTML=COLS.map(([h,ns])=>`<div class="col"><h3>${h}</h3>${ns.map(n=>`<button type="button" class="nd ${on.has(n)?'on':''} ${sel===n?'sel':''}" data-n="${n}">${n}</button>`).join('')}</div>`).join('')}
+$('arch').addEventListener('click',e=>{const b=e.target.closest('.nd');if(!b)return;sel=b.dataset.n;$('info').innerHTML=`<b>${sel}.</b> ${INFO[sel]}`;draw()});
+$('uc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearInterval(timer);const u=UC[+b.dataset.u],path=u.slice(1,-1);on=new Set();let i=0;$('info').textContent=u[u.length-1];
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(still){path.forEach(n=>on.add(n));$('trace').textContent=path.join(' → ');draw();return}
+ timer=setInterval(()=>{on.add(path[i]);$('trace').textContent=path.slice(0,i+1).join(' → ');draw();if(++i>=path.length)clearInterval(timer)},380)});
+draw();
+}
+</script>
 </body>
 </html>

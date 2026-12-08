@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshay Kadam</title>
-<meta name="claude:search" content="A personal portfolio website for a product and growth manager who works on prediction markets, fantasy sports and creator products. Visitors read his work history, key results, selected projects and how to contact him. It looks like a bold sports-trading poster in warm red and ink, with a Yes/No market card as the hero. Also known as a PM portfolio, resume site or personal homepage.">
+<meta name="claude:search" content="A personal portfolio website for a product and growth manager with experience across consumer apps, fantasy sports, social features, creator programs and prediction markets. Visitors read his work history, key results, selected projects and how to contact him. It looks like a bold sports-trading poster in warm red and ink, with a Yes/No market card as the hero. Also known as a PM portfolio, resume site or personal homepage.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
@@ -89,14 +89,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
   <h1 class="name" aria-label="Akshay Kadam"><span class="l1" data-s="AKSHAY">AKSHAY</span><span class="l2" data-s="KADAM">KADAM</span></h1>
   <div class="hgrid">
     <div>
-      <p class="role">Product and growth manager for prediction markets, fantasy and sports.</p>
-      <p class="lede">Five years building markets people actually trade. At <b>Probo</b> I helped take the platform through <b>1000× growth</b>; at <b>Yeno</b> I set up resolution rules, analytics, wash-trading detection and the creator program for a Solana Yes/No market. I care more about the problem than the title, and I get hands-on to solve it.</p>
+      <p class="role">Product and growth manager. I build consumer products people come back to.</p>
+      <p class="lede">Five years across social features, fantasy formats, creator programs, retention and trading products. At <b>Probo</b> I helped take the platform through <b>1000× growth</b>; at <b>Yeno</b> I owned growth, analytics and trust from day zero. The domain is open: consumer, social, gaming, fintech, sport or something new. I care more about the problem than the title, and I get hands-on to solve it.</p>
       <div class="ctas">
         <a class="btn solid mag" href="mailto:kadam.akshay1010@gmail.com">Email me</a>
         <a class="btn mag" href="https://www.linkedin.com/in/akshaysports" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn mag" href="Akshay_Kadam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <div class="meta"><span>Pune, India</span><span><i>●</i> Open to roles, any country</span><span>kadam.akshay1010@gmail.com</span></div>
+      <div class="meta"><span>Pune, India</span><span><i>●</i> Open to roles in any domain, any country</span><span>kadam.akshay1010@gmail.com</span></div>
     </div>
     <div class="mk" aria-label="A playful prediction market about hiring Akshay">
       <div class="mkh">
@@ -134,7 +134,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 @media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <div class="sh"><h2>Where I've worked</h2><p>From brand deals at ESPN to running growth and market ops for two prediction platforms.</p></div>
+  <div class="sh"><h2>Where I've worked</h2><p>From brand deals at ESPN to growth, retention and 0→1 products at consumer startups.</p></div>
   <div id="jobs"></div>
 </div></section>
 
@@ -146,12 +146,16 @@ a.pc:hover{transform:translateY(-4px);border-color:var(--red)}
 .pk{font-size:13px;font-weight:600;color:var(--red2)}
 .pc h3{font-size:22px}
 .pc p{margin:0;color:var(--mute);font-size:15px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filt button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pa{margin-top:auto;font-size:14px;font-weight:600;padding-top:6px}
 @media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="projects"><div class="wrap">
-  <div class="sh"><h2>Selected projects</h2><p>The things I'd talk about first in an interview. Linked ones have a full case study.</p></div>
+  <div class="sh"><h2>Selected projects</h2><p>Every one opens a case study with something you can try.</p></div>
+  <div class="filt" id="filt" role="group" aria-label="Filter projects"></div>
   <div class="pg" id="proj"></div>
 </div></section>
 
@@ -192,7 +196,7 @@ a.pc:hover{transform:translateY(-4px);border-color:var(--red)}
     <h2>How I work</h2>
     <div class="pr">
       <div><b>Problem first, title never</b><p>I picked this up at Probo. If there is a problem I can solve, I get hands-on, whether that is SQL, a spec, a scraper or a call with a streamer.</p></div>
-      <div><b>Markets are products</b><p>Liquidity, resolution rules and settlement decide whether users trust you. I design those as carefully as any screen.</p></div>
+      <div><b>Trust is a feature</b><p>Fair prices, clear rules, honest settlement, no spam. The invisible parts decide whether people come back, so I design them as carefully as any screen.</p></div>
       <div><b>Measure, then talk</b><p>Event specs, funnels and cohorts before opinions. Then a weekly report leadership can read in five minutes.</p></div>
       <div><b>Close to the user</b><p>I have been running sports side bets with friends since college, tracked in a sheet called "Office ki Bakwas". I still think like that user.</p></div>
     </div>
@@ -210,6 +214,7 @@ a.pc:hover{transform:translateY(-4px);border-color:var(--red)}
     <ul>
       <li>I organise weekend football tournaments in and around Pune.</li>
       <li>I make cricket and football content: reels, threads, takes.</li>
+      <li>I built Pitch, a Next.js and Supabase prediction league for my friends.</li>
     </ul>
   </div>
 </div></section>
@@ -226,7 +231,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-si
 @media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band ct" id="contact"><div class="wrap">
-  <h2 class="big">Got a market<br>to grow? <a href="mailto:kadam.akshay1010@gmail.com" class="mag">Let's talk.</a></h2>
+  <h2 class="big">Got a product<br>to grow? <a href="mailto:kadam.akshay1010@gmail.com" class="mag">Let's talk.</a></h2>
   <div class="cl">
     <div><small>Email</small><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></div>
     <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/akshaysports" target="_blank" rel="noopener">linkedin.com/in/akshaysports</a></div>
@@ -275,19 +280,25 @@ document.getElementById('jobs').innerHTML=JOBS.map(j=>`<article class="job"><div
 
 const B="";
 const PROJ=[
- ["Probo · AI","₹.Ai (Rai)","Peer-to-peer prediction contracts between friends, with an AI layer that resolves disputes.","probo-rai.html"],
- ["Probo · Social","Clubs","Public and private groups where users share events and trade together.","probo-clubs.html"],
- ["Probo · Social","Creator events","User-generated markets from 50 creators, about ₹10L GMV a day.","probo-creators.html"],
- ["Probo · Fantasy","Fantasy Arena","Multi-question prediction pools with multipliers, reward logic and engagement metrics.","probo-fantasy.html"],
- ["Probo · Retention","Resurrection engine","SQL-built cohorts that revive dormant users through WhatsApp and push.","probo-resurrection.html"],
- ["Vision 11 · Liquidity","Liquidity desk","Pre-match seeding from scraped odds so thin sports markets still fill.","vision11-liquidity.html"],
- ["Yeno · Integrity","Wash-trading detection","FIFO trade matching that separates real traders from contest farmers.",""],
- ["Side project","Pitch","A Next.js and Supabase prediction league that moved my friends' WhatsApp leagues to the web.",""],
- ["AI","OpenClaw assistant","A personal agent with memory that works across messaging platforms.","openclaw-assistant.html"]
+ ["social","Probo · Social","₹.Ai (Rai)","Turn a debate between friends into a contract, with AI rules and settlement.","probo-rai.html"],
+ ["social","Probo · Social","Clubs","Public and private groups where people share events and trade together.","probo-clubs.html"],
+ ["social","Probo · Creators","Creator events","50 creators, about ₹10L GMV a day, with their name on every event.","probo-creators.html"],
+ ["growth","Probo · Engagement","Fantasy Arena","Multi-question pools with 3x and 2x multipliers. Play a round.","probo-fantasy.html"],
+ ["growth","Probo · Retention","Resurrection engine","Split seasonal users from churned ones, then win back the right people.","probo-resurrection.html"],
+ ["growth","Probo · CRM","Behaviour-led push","Push CTR up 1.7× by sending at the moment something happens.","probo-push.html"],
+ ["markets","Probo · Strategy","Liquidity consolidation","Fewer, deeper questions where demand is thin. ~5% better match rates.","probo-growth.html"],
+ ["markets","Vision 11 · Liquidity","Liquidity desk","Fair first trades from bookmaker odds. Football match rate 35→45%.","vision11-liquidity.html"],
+ ["markets","Vision 11 · Product","Live crypto charts","Charts where the trade happens. +20% time spent for crypto users.","vision11-crypto.html"],
+ ["markets","Vision 11 · Ops","Milestone screenshots","Automatic, timestamped proof to settle creator-led events.","vision11-screenshot.html"],
+ ["markets","Yeno · Integrity","Wash-trading detection","FIFO trade matching that flags up to 95% of farmers' contest volume.","yeno-integrity.html"],
+ ["ai","Side project · AI","OpenClaw assistant","A personal agent with memory across WhatsApp, Telegram and Signal.","openclaw-assistant.html"]
 ];
-document.getElementById('proj').innerHTML=PROJ.map(([k,t,d,u])=>u
- ?`<a class="pc" href="${B+u}" target="_blank" rel="noopener"><span class="pk">${k}</span><h3>${t}</h3><p>${d}</p><span class="pa">Read case study →</span></a>`
- :`<div class="pc"><span class="pk">${k}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+const F=[["all","All"],["social","Social and creators"],["growth","Growth and retention"],["markets","Marketplaces and trust"],["ai","AI"]];
+const fl=document.getElementById('filt');
+fl.innerHTML=F.map(([k,t],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${t}</button>`).join('');
+const drawP=f=>{document.getElementById('proj').innerHTML=PROJ.filter(p=>f==='all'||p[0]===f).map(([c,k,t,d,u])=>`<a class="pc" href="${B+u}"><span class="pk">${k}</span><h3>${t}</h3><p>${d}</p><span class="pa">Open case study →</span></a>`).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...fl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawP(b.dataset.f)});
+drawP('all');
 
 const JN=[
  ["Selling","Before 2018","Left engineering, sold hoodies and jerseys to Pune colleges, then supplied Syngenta. FMCG sales during my BBA."],
@@ -350,7 +361,7 @@ if(matchMedia('(pointer:fine)').matches&&!still){
  let mx=0,my=0,cx=0,cy=0;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
  const loop=()=>{cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)};loop();
- document.querySelectorAll('a,button,.pc').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('on'));el.addEventListener('mouseleave',()=>cur.classList.remove('on'))});
+ document.addEventListener('mouseover',e=>{if(e.target.closest('a,button'))cur.classList.add('on')});document.addEventListener('mouseout',e=>{if(e.target.closest('a,button'))cur.classList.remove('on')});
  document.querySelectorAll('.mag').forEach(el=>{
   el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
   el.addEventListener('mouseleave',()=>{el.style.transform=''});

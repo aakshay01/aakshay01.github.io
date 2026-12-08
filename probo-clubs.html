@@ -1,192 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clubs (Pulse) - Akshay Kadam</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .project-hero {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            color: white;
-            text-align: center;
-            padding: 6rem 5%;
-        }
-        .project-hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-        .project-hero .subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
-        .project-meta {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .meta-item {
-            background: rgba(255,255,255,0.2);
-            padding: 0.5rem 1.5rem;
-            border-radius: 30px;
-        }
-        .project-content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-        .project-content h2 {
-            font-size: 2rem;
-            margin: 3rem 0 1.5rem;
-            color: var(--primary);
-        }
-        .project-content p, .project-content li {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-        .project-content ul {
-            padding-left: 1.5rem;
-        }
-        .project-content li {
-            margin-bottom: 0.75rem;
-        }
-        .highlight-box {
-            background: var(--bg-alt);
-            border-left: 4px solid #11998e;
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            border-radius: 0 12px 12px 0;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            font-weight: 500;
-            margin-bottom: 2rem;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .result-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-        .result-card .number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #11998e;
-        }
-        .result-card .label {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clubs · Akshay Kadam</title>
+<meta name="claude:search" content="A case study page about community clubs inside a trading app, public and private, where members share events. Visitors switch between a public and a private club and try sharing an event. Bold red and ink portfolio style.">
+<meta name="description" content="Event discovery as a social experience: public clubs curated by admins, private clubs where anyone can share.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJSZMHL8BF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YJSZMHL8BF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.clb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px)}
+.ch{border-radius:18px;padding:20px;background:var(--ink);color:var(--bg)}
+.ch h3{font-size:26px;margin:10px 0 6px}
+.ch p{opacity:.8;margin:0 0 14px;font-size:15px}
+.perm{display:grid;gap:8px;font-size:14px}
+.perm div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:8px}
+.feed{display:grid;gap:10px}
+.post{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);animation:pop .35s ease}
+.post small{color:var(--mute);font-size:13px}
+.post b{display:block;font:700 17px/1.3 "Space Grotesk",sans-serif;margin:4px 0}
+.post p{margin:0;font-size:14px;color:var(--mute)}
+.post .pr{display:flex;gap:8px;margin-top:10px}
+.post .pr span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px}
+.py{background:color-mix(in srgb,var(--yes) 15%,transparent);color:var(--yes)}
+.pnn{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red2)}
+.msg{min-height:24px;font-weight:600;margin-top:10px}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:760px){.clb{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="nav-brand">AK</a>
-        <div class="nav-links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#work">Work</a>
-            <a href="index.html#contact">Contact</a>
-        </div>
-    </nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Home">AK</a>
+  <div class="links"><a href="index.html#work" class="hide-s">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about" class="hide-s">How I work</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 
-    <section class="project-hero">
-        <div>
-            <h1>🏛️ Clubs (Pulse)</h1>
-            <p class="subtitle">Event Sharing Platform with Public & Private Groups</p>
-            <div class="project-meta">
-                <span class="meta-item">Probo</span>
-                <span class="meta-item">2022-2024</span>
-                <span class="meta-item">Product Owner</span>
-            </div>
-        </div>
-    </section>
+<header class="band"><div class="wrap">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <div class="kick"><span>Probo</span><span>2022–2024</span><span>Product owner</span></div>
+  <h1 class="ttl">Clubs</h1>
+  <p class="sub">Event discovery as a social experience: public clubs curated by admins, private clubs where anyone can share.</p>
+  
+</div></header>
 
-    <article class="project-content">
-        <a href="index.html" class="back-link">← Back to Portfolio</a>
+<section class="band nums" aria-label="Results"><div class="wrap ng"><div class="n"><b>50K</b><span>peak daily club visitors</span></div><div class="n"><b>10K</b><span>active traders from clubs a day</span></div><div class="n"><b>10%</b><span>of daily active users converted</span></div></div></section>
 
-        <h2>Overview</h2>
-        <p>
-            Clubs (internally called Pulse) was an event sharing platform within Probo that created 
-            communities around prediction events. Users could join public clubs (admin-curated content 
-            with captions) or private clubs (any member can share events).
-        </p>
+<section class="band" id="try"><div class="wrap">
+  <div class="sh"><h2>Public or private?</h2><p>Switch the club type, then try to share an event. The permission model is the core of the product. Sample club and events.</p></div>
+  <div class="demo">
+<div class="row" style="margin-bottom:18px"><div class="seg" id="seg"><button type="button" data-t="pub" aria-pressed="true">Public club</button><button type="button" data-t="pri" aria-pressed="false">Private club</button></div>
+<div class="seg" id="who"><button type="button" data-w="admin" aria-pressed="false">I'm the admin</button><button type="button" data-w="member" aria-pressed="true">I'm a member</button></div></div>
+<div class="clb">
+  <div><div class="ch" id="ch"></div>
+  <div style="margin-top:16px"><label class="lbl" for="ev">Share an event</label>
+  <select id="ev"><option>Will RCB make the IPL playoffs?</option><option>Will Messi score in the next match?</option><option>Will India win the toss today?</option></select>
+  <label class="lbl" for="cap" style="margin-top:12px">Caption</label><input id="cap" type="text" value="Form says yes, the table says maybe.">
+  <button class="btn solid sm" id="share" type="button" style="margin-top:12px">Share to club</button>
+  <div class="msg" id="msg" aria-live="polite"></div></div></div>
+  <div class="feed" id="feed"></div>
+</div>
+  </div>
+</div></section>
 
-        <div class="highlight-box">
-            <strong>The Vision:</strong> Turn event discovery into a social experience. Instead of 
-            browsing a catalog, users get curated events from communities they trust.
-        </div>
+<section class="band alt"><div class="wrap story">
+  <div><div class="blk"><h3>The idea</h3><p>Clubs (called Pulse inside Probo) built communities around events. Public clubs had admin-curated events with editorial captions. In private clubs, any member could share.</p><p>The aim was to replace browsing a catalogue with events from people you trust.</p></div><div class="blk"><h3>My role</h3><ul><li>Designed club creation and membership flows</li><li>Built the public vs private permission system</li><li>Created event sharing with admin captions</li><li>Developed the Pulse discovery page</li><li>Tracked engagement and iterated on UX</li></ul></div></div>
+  <div><div class="blk"><h3>Key features</h3><ul><li><b>Public clubs:</b> curated events with captions, quality over quantity.</li><li><b>Private clubs:</b> anyone can share; discovery driven by the group.</li><li><b>Pulse page:</b> one hub for all club activity.</li><li><b>Social sharing:</b> simple flows to bring friends in.</li></ul></div></div>
+</div></section>
 
-        <h2>My Role</h2>
-        <ul>
-            <li>Designed the club creation and membership flows</li>
-            <li>Built the public vs private club permission system</li>
-            <li>Created the event sharing experience with admin captions</li>
-            <li>Developed the Pulse discovery page</li>
-            <li>Tracked engagement metrics and iterated on UX</li>
-        </ul>
+<section class="band learn"><div class="wrap">
+  <h2>Social discovery beats a catalogue for niche interests</h2>
+  <p>Converting 10% of daily active users showed that people trade more when events come from a community they trust. The public vs private split mattered: some users wanted quality control, others wanted open sharing.</p>
+  
+</div></section>
 
-        <h2>Key Features</h2>
-        <ul>
-            <li><strong>Public Clubs:</strong> Admin-curated events with editorial captions — 
-            quality over quantity</li>
-            <li><strong>Private Clubs:</strong> Any member can share events — community-driven 
-            content discovery</li>
-            <li><strong>Pulse Page:</strong> Central discovery hub for all club activity</li>
-            <li><strong>Social Sharing:</strong> Easy share flows to bring friends into clubs</li>
-        </ul>
+<section class="band"><div class="wrap">
+  <div class="pn" id="pn"></div>
+  <footer><span>© 2026 Akshay Kadam</span><span><a href="mailto:kadam.akshay1010@gmail.com">kadam.akshay1010@gmail.com</a></span></footer>
+</div></section>
 
-        <h2>Results</h2>
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="number">50K</div>
-                <div class="label">Max Visitors</div>
-            </div>
-            <div class="result-card">
-                <div class="number">10K</div>
-                <div class="label">Active Traders</div>
-            </div>
-            <div class="result-card">
-                <div class="number">10%</div>
-                <div class="label">of DAU Converted</div>
-            </div>
-        </div>
-
-        <h2>Learnings</h2>
-        <p>
-            Clubs taught me the power of community-curated content. The 10% DAU conversion showed 
-            that social discovery beats algorithmic feeds for niche interests. The public vs private 
-            distinction was crucial — some users wanted quality control, others wanted open sharing.
-        </p>
-
-        <a href="index.html#work" class="btn btn-primary" style="margin-top: 2rem;">View More Projects</a>
-    </article>
-
-    <footer class="footer">
-        <p>© 2026 Akshay Kadam. Built with ❤️</p>
-    </footer>
+<script src="case.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CL={pub:{name:'Cricket Insiders',d:'Curated by the admin team. Every event comes with a take.',m:'48,210 members',post:'Admins only',join:'Anyone',feed:[['Admin · 2h','Will Kohli score 50+ tonight?','Pitch report favours batters. We like Yes here.',6.5],['Admin · 5h','Will the match go to a super over?','Long shot, but cheap.',1.5]]},
+pri:{name:'Office ki Bakwas',d:'Friends only. Anyone in the club can share.',m:'14 members',post:'Every member',join:'Invite only',feed:[['Rohan · 20m','Will Arsenal win the league?','I have been saying this since August.',4.5],['Neha · 1h','Will India win the toss today?','Calling heads.',5]]}};
+let t='pub',w='member',feeds={pub:[...CL.pub.feed],pri:[...CL.pri.feed]};
+function draw(){
+ const c=CL[t];
+ $('ch').innerHTML=`<span class="chip" style="color:var(--ink)">${t==='pub'?'Public':'Private'}</span><h3>${c.name}</h3><p>${c.d}</p><div class="perm"><div><span>Members</span><b>${c.m}</b></div><div><span>Who can share</span><b>${c.post}</b></div><div><span>Who can join</span><b>${c.join}</b></div></div>`;
+ $('feed').innerHTML=feeds[t].map(([by,q,cap,y])=>`<div class="post"><small>${esc(by)}</small><b>${esc(q)}</b><p>${esc(cap)}</p><div class="pr"><span class="py">Yes ₹${y}</span><span class="pnn">No ₹${10-y}</span></div></div>`).join('');
+}
+function seg(el,key,fn){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key]);$('msg').textContent='';draw()})}
+seg($('seg'),'t',v=>t=v);seg($('who'),'w',v=>w=v);
+$('share').addEventListener('click',()=>{
+ if(t==='pub'&&w!=='admin'){$('msg').style.color='var(--red2)';$('msg').textContent='Only admins can post in a public club. That keeps quality high.';return}
+ const y=[3.5,5,6.5][$('ev').selectedIndex];
+ feeds[t].unshift([(w==='admin'?'Admin':'You')+' · now',$('ev').value,$('cap').value||'No caption',y]);
+ $('msg').style.color='var(--yes)';$('msg').textContent='Shared. Members can trade it straight from the feed.';draw();
+});
+draw();
+}
+</script>
 </body>
 </html>
